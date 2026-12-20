@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="knGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="55%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#070B1D" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#knGrad)" stroke-opacity="0.45" stroke-width="2" />
+  <path d="M20 17V47M20 32L41 17M27 27L44 47" stroke="url(#knGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
