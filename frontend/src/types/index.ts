@@ -26,6 +26,8 @@ export interface ServiceItem {
   shortTagline: string;
   description: string;
   detailedOverview: string;
+  image: string;
+  imageAlt: string;
   icon: ServiceIconKey;
   features: string[];
   technologies: string[];
@@ -47,6 +49,8 @@ export interface PortfolioProject {
   category: Exclude<ProjectCategory, 'All'>;
   summary: string;
   description: string;
+  image: string;
+  imageAlt: string;
   techStack: string[];
   highlights: string[];
   accentColor: string;

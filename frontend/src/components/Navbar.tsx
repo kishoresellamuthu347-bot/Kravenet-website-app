@@ -51,7 +51,7 @@ export function Navbar() {
         <BrandLogo />
 
         {/* Desktop Links */}
-        <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-navy-900/70 p-1 backdrop-blur-md md:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-white/15 bg-black/55 p-1 backdrop-blur-xl md:flex">
           {NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
@@ -59,7 +59,7 @@ export function Navbar() {
               end={item.to === '/'}
               className={({ isActive }) =>
                 `relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-                  isActive ? 'text-white' : 'text-slate-300 hover:text-white'
+                  isActive ? 'text-white' : 'text-zinc-300 hover:text-white'
                 }`
               }
             >
@@ -69,7 +69,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="activeNavPill"
                       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-violet-600/80 to-blue-600/80 shadow-md shadow-violet-600/20"
+                      className="absolute inset-0 -z-10 rounded-full border border-white/20 bg-gradient-to-r from-violet-600/85 to-blue-600/85 shadow-md shadow-black/40"
                     />
                   )}
                   {item.label}
@@ -84,7 +84,7 @@ export function Navbar() {
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
             <Link
               to="/admin"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-navy-900/75 px-3.5 py-2.5 text-xs font-semibold text-slate-200 backdrop-blur-md transition hover:border-violet-400/50 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-black/55 px-3.5 py-2.5 text-xs font-semibold text-zinc-200 backdrop-blur-md transition hover:border-white/35 hover:text-white"
             >
               <Lock className="h-3.5 w-3.5 text-violet-300" />
               Admin
@@ -94,7 +94,7 @@ export function Navbar() {
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
             <Link
               to="/enquiry"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 shadow-lg shadow-violet-600/20 transition hover:brightness-110"
             >
               Start a Project
               <ArrowRight className="h-4 w-4" />
@@ -163,7 +163,7 @@ export function Navbar() {
       {/* Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
-        className="h-[2px] w-full origin-left bg-gradient-to-r from-violet-500 via-blue-500 to-cyan-400"
+        className="h-[2px] w-full origin-left bg-gradient-to-r from-white/80 via-violet-500 to-sky-400"
       />
     </header>
   );

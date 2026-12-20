@@ -1,6 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
+  ArrowDown,
   ArrowRight,
+  CheckCircle2,
   Code2,
   Layers,
   ShieldCheck,
@@ -27,6 +29,12 @@ const CYCLING_SOLUTIONS = [
   'Android & iOS Apps',
 ];
 
+const TRUST_HIGHLIGHTS = [
+  'Clean Full-Stack Architecture',
+  'Mobile-First & Responsive',
+  'Security-First Engineering',
+];
+
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
   const [solutionIdx, setSolutionIdx] = useState(0);
@@ -39,56 +47,42 @@ export function HeroSection() {
     return () => clearInterval(timer);
   }, [prefersReduced]);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: prefersReduced ? 0 : 0.1 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: prefersReduced ? { opacity: 1 } : { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
-    },
-  };
+  function scrollToOverview() {
+    const el = document.getElementById('hero-overview');
+    if (el) {
+      el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
+  }
 
   return (
-    <section className="relative overflow-hidden pb-20 pt-12 sm:pb-28 sm:pt-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        {/* Left Column */}
+    <>
+      {/* 1. Monumental Company Name Opening + Scroll Down Button */}
+      <section className="relative flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="lg:col-span-7"
+          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-5xl"
         >
-          <motion.div variants={itemVariants}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-violet-200 backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-              Next-Gen IT & Software Studio
-            </span>
-          </motion.div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-zinc-200 backdrop-blur-md">
+            <Sparkles className="h-3.5 w-3.5 text-violet-400" />
+            Technology & Software Development Studio
+          </span>
 
-          <motion.h1
-            variants={itemVariants}
-            className="mt-6 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl"
-          >
-            Innovate.{' '}
-            <span className="gradient-text">Develop.</span>{' '}
-            <span className="block sm:inline">Transform.</span>
-          </motion.h1>
+          {/* Giant Company Name in Syne Display Font */}
+          <h1 className="mt-7 font-brand text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl md:text-8xl lg:text-[6.75rem]">
+            Krave<span className="gradient-text">Net</span>
+          </h1>
 
-          {/* Animated Cycling Capability Line */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-4 flex flex-wrap items-center gap-2 text-base font-semibold text-slate-200 sm:text-lg"
-          >
-            <span className="text-slate-400">We craft high-impact</span>
-            <span className="inline-flex min-w-[215px] items-center rounded-lg border border-cyan-400/25 bg-cyan-500/10 px-3 py-1 font-display text-cyan-300">
+          <p className="mt-5 font-display text-lg font-medium tracking-[0.28em] text-zinc-300 uppercase sm:text-2xl">
+            Innovate · Develop · Transform
+          </p>
+
+          {/* Animated Cycling Capability Pill */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 text-sm font-semibold text-zinc-200 sm:text-base">
+            <span className="text-zinc-400">Building next-gen</span>
+            <span className="inline-flex min-w-[225px] items-center justify-center rounded-xl border border-white/15 bg-black/55 px-4 py-1.5 font-display text-white backdrop-blur-md">
+              <span className="mr-2 h-2 w-2 rounded-full bg-gradient-to-r from-violet-400 to-sky-400" />
               <AnimatePresence mode="wait">
                 <motion.span
                   key={CYCLING_SOLUTIONS[solutionIdx]}
@@ -101,43 +95,16 @@ export function HeroSection() {
                 </motion.span>
               </AnimatePresence>
             </span>
-          </motion.div>
+          </div>
 
-          <motion.p
-            variants={itemVariants}
-            className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg"
-          >
-            {COMPANY_INFO.description} From sleek websites and billing tools to
-            e-commerce stores and mobile applications, we turn ambitious ideas
-            into reliable digital products.
-          </motion.p>
-
-          {/* Service Pills */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-6 flex flex-wrap gap-2"
-          >
-            {HERO_PILLS.map((pill) => (
-              <span
-                key={pill}
-                className="rounded-lg border border-white/10 bg-navy-900/70 px-3 py-1 text-xs font-medium text-slate-300"
-              >
-                {pill}
-              </span>
-            ))}
-          </motion.div>
-
-          {/* CTA Buttons */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-8 flex flex-wrap items-center gap-4"
-          >
+          {/* Primary Actions */}
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Link
                 to="/enquiry"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-white shadow-xl shadow-violet-600/25 transition hover:brightness-110"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 px-7 py-3.5 text-sm font-semibold text-white ring-1 ring-white/25 shadow-xl shadow-violet-600/25 transition hover:brightness-110"
               >
-                Get Started
+                Start a Project
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </motion.div>
@@ -145,119 +112,182 @@ export function HeroSection() {
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-navy-900/75 px-6 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur-md transition hover:border-cyan-400/50 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-black/55 px-7 py-3.5 text-sm font-semibold text-zinc-100 backdrop-blur-md transition hover:border-white/40 hover:bg-white/10"
               >
                 Explore Services
               </Link>
             </motion.div>
-          </motion.div>
-        </motion.div>
-
-        {/* Right Column — Interactive Futuristic Stack Visual */}
-        <motion.div
-          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          className="relative lg:col-span-5"
-        >
-          <div className="glass-card gradient-border-glow relative rounded-3xl p-6 sm:p-7">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-violet-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-blue-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
-              </div>
-              <span className="font-mono text-xs text-cyan-300">
-                kravenet.architecture
-              </span>
-            </div>
-
-            <div className="mt-5 space-y-4">
-              <div className="rounded-2xl border border-violet-500/20 bg-navy-950/80 p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-500/20 text-violet-300">
-                      <Code2 className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="font-display text-sm font-semibold text-white">
-                        Modern Web & Mobile UI
-                      </p>
-                      <p className="text-xs text-slate-400">
-                        React · TypeScript · Android & iOS
-                      </p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-                    Responsive
-                  </span>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-blue-500/20 bg-navy-950/80 p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/20 text-blue-300">
-                      <Layers className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="font-display text-sm font-semibold text-white">
-                        Custom Software & Billing
-                      </p>
-                      <p className="text-xs text-slate-400">
-                        Automation · Invoices · Analytics
-                      </p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-cyan-500/15 px-2.5 py-0.5 text-[11px] font-medium text-cyan-300">
-                    Scalable
-                  </span>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-cyan-500/20 bg-navy-950/80 p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-500/20 text-cyan-300">
-                      <ShieldCheck className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="font-display text-sm font-semibold text-white">
-                        Cloud Security & Privacy
-                      </p>
-                      <p className="text-xs text-slate-400">
-                        REST APIs · Validation · PostgreSQL RLS
-                      </p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-medium text-violet-300">
-                    Protected
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating Mini Badge */}
-            <motion.div
-              animate={prefersReduced ? undefined : { y: [0, -6, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="mt-5 flex items-center justify-between rounded-xl border border-white/10 bg-gradient-to-r from-violet-600/20 to-blue-600/20 px-4 py-3"
-            >
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-200">
-                <Zap className="h-4 w-4 text-cyan-400" />
-                <span>Ready to launch your digital product?</span>
-              </div>
-              <Link
-                to="/enquiry"
-                className="text-xs font-semibold text-cyan-300 hover:underline"
-              >
-                Enquire →
-              </Link>
-            </motion.div>
           </div>
         </motion.div>
-      </div>
-    </section>
+
+        {/* Animated Scroll Down Button */}
+        <motion.button
+          type="button"
+          onClick={scrollToOverview}
+          initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.45, duration: 0.6 }}
+          className="group mt-14 inline-flex flex-col items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300 transition hover:text-white focus:outline-none"
+        >
+          <span>Scroll Down</span>
+          <motion.span
+            animate={prefersReduced ? undefined : { y: [0, 7, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/60 backdrop-blur-md transition group-hover:border-violet-400 group-hover:shadow-lg group-hover:shadow-violet-500/30"
+          >
+            <ArrowDown className="h-4 w-4 text-sky-300" />
+          </motion.span>
+        </motion.button>
+      </section>
+
+      {/* 2. Below-the-Fold Executive Overview + Architecture Console */}
+      <section
+        id="hero-overview"
+        className="relative scroll-mt-20 overflow-hidden pb-20 pt-10 sm:pb-24 sm:pt-14"
+      >
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-violet-200">
+              Engineering Digital Growth
+            </span>
+
+            <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+              Software crafted to{' '}
+              <span className="gradient-text">scale your vision</span>
+            </h2>
+
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+              {COMPANY_INFO.description} We combine modern UI/UX aesthetics with
+              fast backends and strict data security so individuals, startups,
+              and businesses launch with confidence.
+            </p>
+
+            {/* Service Pills */}
+            <div className="mt-6 flex flex-wrap gap-2">
+              {HERO_PILLS.map((pill) => (
+                <span
+                  key={pill}
+                  className="rounded-lg border border-white/10 bg-black/45 px-3 py-1 text-xs font-medium text-zinc-300 backdrop-blur-sm"
+                >
+                  {pill}
+                </span>
+              ))}
+            </div>
+
+            {/* Trust Highlights */}
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs text-zinc-400">
+              {TRUST_HIGHLIGHTS.map((item) => (
+                <span key={item} className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-sky-400" />
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column — Plexus-Harmonized Architecture Console */}
+          <div className="relative lg:col-span-5">
+            <div className="glass-card gradient-border-glow relative rounded-3xl p-6 sm:p-7">
+              <span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-full bg-white/80 shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
+              <span className="absolute -bottom-1 -right-1 h-2.5 w-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]" />
+
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-violet-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
+                </div>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-300">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                  kravenet.core
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-3.5">
+                <div className="rounded-2xl border border-white/10 bg-black/55 p-4 transition hover:border-white/20">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-zinc-100">
+                        <Code2 className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="font-display text-sm font-semibold text-white">
+                          Modern Web & Mobile UI
+                        </p>
+                        <p className="text-xs text-zinc-400">
+                          React · TypeScript · Android & iOS
+                        </p>
+                      </div>
+                    </div>
+                    <span className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-[11px] font-medium text-zinc-200">
+                      Responsive
+                    </span>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-white/10 bg-black/55 p-4 transition hover:border-white/20">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-violet-400/25 bg-violet-500/15 text-violet-300">
+                        <Layers className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="font-display text-sm font-semibold text-white">
+                          Custom Software & Billing
+                        </p>
+                        <p className="text-xs text-zinc-400">
+                          Automation · Invoices · Analytics
+                        </p>
+                      </div>
+                    </div>
+                    <span className="rounded-full border border-violet-400/30 bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-medium text-violet-200">
+                      Scalable
+                    </span>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-white/10 bg-black/55 p-4 transition hover:border-white/20">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-400/25 bg-sky-500/15 text-sky-300">
+                        <ShieldCheck className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="font-display text-sm font-semibold text-white">
+                          Cloud Security & Privacy
+                        </p>
+                        <p className="text-xs text-zinc-400">
+                          REST APIs · Validation · PostgreSQL RLS
+                        </p>
+                      </div>
+                    </div>
+                    <span className="rounded-full border border-sky-400/30 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-200">
+                      Protected
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <motion.div
+                animate={prefersReduced ? undefined : { y: [0, -5, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                className="mt-5 flex items-center justify-between rounded-xl border border-white/15 bg-gradient-to-r from-white/[0.06] via-violet-500/10 to-blue-500/10 px-4 py-3"
+              >
+                <div className="flex items-center gap-2 text-xs font-medium text-zinc-200">
+                  <Zap className="h-4 w-4 text-sky-400" />
+                  <span>Ready to launch your digital product?</span>
+                </div>
+                <Link
+                  to="/enquiry"
+                  className="text-xs font-semibold text-white hover:text-sky-300 hover:underline"
+                >
+                  Enquire →
+                </Link>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
-

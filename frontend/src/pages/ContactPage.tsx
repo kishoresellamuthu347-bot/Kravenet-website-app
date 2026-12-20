@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
+  Copy,
   Mail,
   MapPin,
   MessageCircle,
+  PhoneCall,
   Send,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -30,10 +33,17 @@ const INITIAL_CONTACT: ContactFormData = {
 export default function ContactPage() {
   const [formData, setFormData] = useState<ContactFormData>(INITIAL_CONTACT);
   const [errors, setErrors] = useState<ContactFormErrors>({});
+  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
   const [preparedLinks, setPreparedLinks] = useState<{
     mailto: string;
     whatsapp: string;
   } | null>(null);
+
+  function handleCopy(value: string, field: 'email' | 'phone') {
+    void navigator.clipboard?.writeText(value);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2000);
+  }
 
   function handleChange(field: keyof ContactFormData, value: string) {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -65,81 +75,152 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="Contact Us"
-            title="Let’s start a"
-            highlight="conversation"
-            subtitle="Reach out directly via Gmail or WhatsApp, send a quick message below, or launch our full Project Enquiry Form for a detailed quote."
+            title="Direct channels built for"
+            highlight="fast responses"
+            subtitle="Call us directly, chat on WhatsApp, send an email to our official Gmail, or submit a structured Project Enquiry for a detailed proposal."
           />
 
           <div className="mt-14 grid gap-8 lg:grid-cols-12">
-            {/* Direct Contact Channels */}
-            <ScrollReveal direction="left" className="space-y-5 lg:col-span-5">
-              <a
-                href={COMPANY_INFO.mailtoLink}
-                className="glass-card gradient-border-glow block rounded-2xl p-6 transition hover:-translate-y-1"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300">
-                    <Mail className="h-6 w-6" />
+            {/* Distinct Direct Contact Cards (Mail, Call, WhatsApp, Availability) */}
+            <ScrollReveal direction="left" className="space-y-4 lg:col-span-5">
+              {/* 1. Official Gmail Card */}
+              <div className="glass-card rounded-2xl border border-violet-400/25 bg-gradient-to-br from-violet-600/15 via-black/60 to-black/80 p-5 transition hover:-translate-y-0.5 hover:border-violet-400/50">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/20 text-violet-200">
+                      <Mail className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-violet-300">
+                        Official Gmail
+                      </span>
+                      <p className="mt-0.5 truncate font-display text-base font-bold text-white sm:text-lg">
+                        {COMPANY_INFO.email}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      Official Email (Gmail)
-                    </p>
-                    <p className="mt-1 truncate font-display text-lg font-bold text-white">
-                      {COMPANY_INFO.email}
-                    </p>
-                    <p className="mt-1 text-xs text-cyan-300">
-                      Click to open email client →
-                    </p>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(COMPANY_INFO.email, 'email')}
+                    aria-label="Copy email address"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/15 bg-black/50 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-200 hover:border-violet-400"
+                  >
+                    {copiedField === 'email' ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-400" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
                 </div>
-              </a>
+                <a
+                  href={COMPANY_INFO.mailtoLink}
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600/90 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-500"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  Compose Email Now
+                </a>
+              </div>
 
-              <a
-                href={COMPANY_INFO.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass-card gradient-border-glow block rounded-2xl p-6 transition hover:-translate-y-1"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
-                    <MessageCircle className="h-6 w-6" />
+              {/* 2. Direct Phone Call Card */}
+              <div className="glass-card rounded-2xl border border-sky-400/25 bg-gradient-to-br from-sky-600/15 via-black/60 to-black/80 p-5 transition hover:-translate-y-0.5 hover:border-sky-400/50">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/20 text-sky-200">
+                      <PhoneCall className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-sky-300">
+                        Direct Call Line
+                      </span>
+                      <p className="mt-0.5 font-display text-lg font-bold text-white">
+                        {COMPANY_INFO.whatsappDisplay}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(COMPANY_INFO.whatsappDisplay, 'phone')}
+                    aria-label="Copy phone number"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/15 bg-black/50 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-200 hover:border-sky-400"
+                  >
+                    {copiedField === 'phone' ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-400" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+                <a
+                  href={COMPANY_INFO.telLink}
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600/90 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-sky-500"
+                >
+                  <PhoneCall className="h-3.5 w-3.5" />
+                  Call {COMPANY_INFO.whatsappDisplay}
+                </a>
+              </div>
+
+              {/* 3. WhatsApp Business Card */}
+              <div className="glass-card rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-600/15 via-black/60 to-black/80 p-5 transition hover:-translate-y-0.5 hover:border-emerald-400/50">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/20 text-emerald-200">
+                      <MessageCircle className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
+                        WhatsApp Instant Chat
+                      </span>
+                      <p className="mt-0.5 font-display text-lg font-bold text-white">
+                        {COMPANY_INFO.whatsappDisplay}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-200">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                    Fast Reply
+                  </span>
+                </div>
+                <a
+                  href={COMPANY_INFO.whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600/90 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-500"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Start WhatsApp Chat
+                </a>
+              </div>
+
+              {/* 4. Location & Enquiry Redirect */}
+              <div className="glass-card rounded-2xl p-5">
+                <div className="flex items-start gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-zinc-200">
+                    <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      WhatsApp Direct
-                    </p>
-                    <p className="mt-1 font-display text-lg font-bold text-white">
-                      {COMPANY_INFO.whatsappDisplay}
-                    </p>
-                    <p className="mt-1 text-xs text-emerald-300">
-                      Click to start WhatsApp chat →
-                    </p>
-                  </div>
-                </div>
-              </a>
-
-              <div className="glass-card rounded-2xl p-6">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-500/20 text-blue-300">
-                    <MapPin className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      Availability
-                    </p>
-                    <p className="mt-1 font-display text-base font-bold text-white">
+                    <p className="font-display text-sm font-bold text-white">
                       {COMPANY_INFO.location}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Planning a full software or website build? Use our
-                      structured Project Enquiry Form for faster estimation.
+                    <p className="mt-1 text-xs text-zinc-400">
+                      Need a detailed quote for web, billing, e-commerce, or mobile apps?
                     </p>
                     <Link
                       to="/enquiry"
-                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-cyan-200"
+                      className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-sky-200"
                     >
-                      Go to Project Enquiry Form
+                      Launch Full Project Enquiry Form
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -150,16 +231,22 @@ export default function ContactPage() {
             {/* Quick Contact Form */}
             <ScrollReveal direction="right" className="lg:col-span-7">
               <div className="glass-card gradient-border-glow rounded-3xl p-6 sm:p-8">
-                <h2 className="font-display text-2xl font-bold text-white">
-                  Send a Quick Message
-                </h2>
-                <p className="mt-1 text-sm text-slate-400">
-                  For detailed project scopes & budgets, please use the{' '}
-                  <Link to="/enquiry" className="text-cyan-300 hover:underline">
-                    Project Enquiry Form
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                  <div>
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-sky-300">
+                      Quick Message Composer
+                    </span>
+                    <h2 className="mt-1 font-display text-2xl font-bold text-white">
+                      Send a Quick Message
+                    </h2>
+                  </div>
+                  <Link
+                    to="/enquiry"
+                    className="rounded-xl border border-violet-400/30 bg-violet-500/10 px-3 py-1.5 text-xs font-semibold text-violet-200 hover:bg-violet-500/20"
+                  >
+                    Full Quote Form →
                   </Link>
-                  .
-                </p>
+                </div>
 
                 {preparedLinks && (
                   <motion.div
@@ -174,8 +261,7 @@ export default function ContactPage() {
                           Your message is ready to send!
                         </p>
                         <p className="mt-1 text-xs text-emerald-200/80">
-                          Choose how you’d like to send your pre-filled message,
-                          or submit a structured brief via the Project Enquiry Form.
+                          Click below to open your pre-filled message in Gmail or WhatsApp.
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           <a
@@ -203,7 +289,7 @@ export default function ContactPage() {
                 <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
                         Your Name <span className="text-rose-400">*</span>
                       </label>
                       <input
@@ -211,7 +297,7 @@ export default function ContactPage() {
                         value={formData.name}
                         onChange={(e) => handleChange('name', e.target.value)}
                         placeholder="e.g. Kishore Kumar"
-                        className="w-full rounded-xl border border-white/10 bg-navy-950/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                        className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                       />
                       {errors.name && (
                         <p className="mt-1 text-xs text-rose-400">{errors.name}</p>
@@ -219,7 +305,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
                         Email Address <span className="text-rose-400">*</span>
                       </label>
                       <input
@@ -227,7 +313,7 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={(e) => handleChange('email', e.target.value)}
                         placeholder="you@gmail.com"
-                        className="w-full rounded-xl border border-white/10 bg-navy-950/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                        className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                       />
                       {errors.email && (
                         <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
@@ -237,7 +323,7 @@ export default function ContactPage() {
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
                         Phone Number (Optional)
                       </label>
                       <input
@@ -245,7 +331,7 @@ export default function ContactPage() {
                         value={formData.phone}
                         onChange={(e) => handleChange('phone', e.target.value)}
                         placeholder="+91 9876543210"
-                        className="w-full rounded-xl border border-white/10 bg-navy-950/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                        className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                       />
                       {errors.phone && (
                         <p className="mt-1 text-xs text-rose-400">{errors.phone}</p>
@@ -253,7 +339,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
                         Subject <span className="text-rose-400">*</span>
                       </label>
                       <input
@@ -261,7 +347,7 @@ export default function ContactPage() {
                         value={formData.subject}
                         onChange={(e) => handleChange('subject', e.target.value)}
                         placeholder="Website / App Consultation"
-                        className="w-full rounded-xl border border-white/10 bg-navy-950/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                        className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                       />
                       {errors.subject && (
                         <p className="mt-1 text-xs text-rose-400">{errors.subject}</p>
@@ -270,7 +356,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-300">
                       Message <span className="text-rose-400">*</span>
                     </label>
                     <textarea
@@ -278,7 +364,7 @@ export default function ContactPage() {
                       value={formData.message}
                       onChange={(e) => handleChange('message', e.target.value)}
                       placeholder="Tell us briefly how KraveNet can help you..."
-                      className="w-full rounded-xl border border-white/10 bg-navy-950/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                      className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
                     />
                     {errors.message && (
                       <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
@@ -289,10 +375,10 @@ export default function ContactPage() {
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.99 }}
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:brightness-110"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-white/20 shadow-lg shadow-violet-600/25 transition hover:brightness-110"
                   >
                     <Send className="h-4 w-4" />
-                    Send Message
+                    Prepare & Send Message
                   </motion.button>
                 </form>
               </div>
@@ -303,4 +389,3 @@ export default function ContactPage() {
     </PageTransition>
   );
 }
-

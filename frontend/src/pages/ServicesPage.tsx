@@ -96,19 +96,33 @@ export default function ServicesPage() {
                   transition={{ duration: 0.25 }}
                   className="mt-8 grid gap-8 lg:grid-cols-12"
                 >
-                  <div className="lg:col-span-7">
-                    <h3 className="font-display text-2xl font-bold text-white">
-                      {selectedService.title}
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-cyan-300">
-                      {selectedService.shortTagline}
-                    </p>
-                    <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-                      {selectedService.detailedOverview}
-                    </p>
+                  <div className="space-y-5 lg:col-span-7">
+                    <div className="relative h-56 overflow-hidden rounded-2xl border border-white/15 bg-navy-950 sm:h-64">
+                      <img
+                        src={selectedService.image}
+                        alt={selectedService.imageAlt}
+                        className="h-full w-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-transparent to-transparent" />
+                      <span className="absolute bottom-3 left-4 rounded-full border border-white/20 bg-black/65 px-3 py-1 font-mono text-[11px] text-zinc-200 backdrop-blur-md">
+                        {selectedService.title}
+                      </span>
+                    </div>
 
-                    <div className="mt-6 rounded-2xl border border-white/10 bg-navy-950/70 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <div>
+                      <h3 className="font-display text-2xl font-bold text-white">
+                        {selectedService.title}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-sky-300">
+                        {selectedService.shortTagline}
+                      </p>
+                      <p className="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
+                        {selectedService.detailedOverview}
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-white/10 bg-black/45 p-4">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
                         Ideal For
                       </p>
                       <p className="mt-1 text-sm font-medium text-white">

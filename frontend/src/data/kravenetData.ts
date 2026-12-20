@@ -16,6 +16,7 @@ export const COMPANY_INFO = {
   email: 'kravenet.official@gmail.com',
   mailtoLink: 'mailto:kravenet.official@gmail.com?subject=Project%20Enquiry%20-%20KraveNet',
   whatsappDisplay: '+91 7826092764',
+  telLink: 'tel:+917826092764',
   whatsappLink: 'https://wa.me/917826092764',
   location: 'India · Remote & Global Delivery',
 } as const;
@@ -30,6 +31,8 @@ export const SERVICES: ServiceItem[] = [
       'Modern business websites, personal portfolios, and conversion-focused landing pages built for speed, SEO, and seamless responsiveness across all screens.',
     detailedOverview:
       'Your website is your digital headquarters. We engineer pixel-sharp, fast-loading web experiences using modern frontend architectures, fluid animations, and clean semantic markup that turns visitors into loyal customers.',
+    image: '/images/services/web-pages.jpg',
+    imageAlt: 'Responsive business websites and landing pages on dark glass screens',
     icon: 'globe',
     features: [
       'Business websites',
@@ -50,6 +53,8 @@ export const SERVICES: ServiceItem[] = [
       'Tailored business software, internal management systems, workflow automation, and full-stack custom web applications designed for reliability and scale.',
     detailedOverview:
       'Off-the-shelf tools rarely fit unique business processes. KraveNet designs bespoke software platforms, role-based dashboards, and automated backends that eliminate manual bottlenecks and centralize your operations.',
+    image: '/images/services/software-solutions.jpg',
+    imageAlt: 'Custom business software architecture and management dashboards',
     icon: 'cpu',
     features: [
       'Custom business software',
@@ -70,6 +75,8 @@ export const SERVICES: ServiceItem[] = [
       'Smart invoice generation, billing management, real-time sales tracking, and insightful financial reports built to simplify daily business accounting.',
     detailedOverview:
       'Streamline every transaction with intuitive billing software crafted for speed and accuracy. Generate clean invoices in seconds, monitor overdue payments, track GST-ready sales metrics, and export structured reports.',
+    image: '/images/services/billing-software.jpg',
+    imageAlt: 'Smart digital invoice and sales analytics billing dashboard',
     icon: 'receipt',
     features: [
       'Invoice generation',
@@ -90,6 +97,8 @@ export const SERVICES: ServiceItem[] = [
       'Complete online shopping platforms featuring structured product catalogs, dynamic shopping carts, secure payment gateway integration, and order management.',
     detailedOverview:
       'Launch a modern digital storefront that customers trust. We build responsive product discovery flows, frictionless checkout experiences, payment integrations, and unified admin panels for inventory and fulfillment.',
+    image: '/images/services/ecommerce.jpg',
+    imageAlt: 'Modern dark-mode e-commerce storefront and checkout interface',
     icon: 'shopping',
     features: [
       'Online shopping websites',
@@ -111,6 +120,8 @@ export const SERVICES: ServiceItem[] = [
       'Intuitive Android and iOS mobile applications paired with thoughtful mobile UI/UX design and scalable cloud-connected application engineering.',
     detailedOverview:
       'Put your product in your users’ pockets. From interactive UI/UX prototypes to production-ready Android and iOS builds, we craft smooth, battery-conscious mobile apps backed by secure APIs.',
+    image: '/images/services/mobile-apps.jpg',
+    imageAlt: 'Android and iOS flagship mobile app UI/UX designs',
     icon: 'smartphone',
     features: [
       'Android applications',
@@ -182,6 +193,8 @@ export const DEMO_PROJECTS: PortfolioProject[] = [
     summary: 'Automated invoice creation, stock alerts & daily revenue analytics.',
     description:
       'A concept demonstration of a modern retail billing and inventory workspace enabling instant thermal/PDF invoices, payment status tracking, and monthly sales reports.',
+    image: '/images/services/billing-software.jpg',
+    imageAlt: 'BillPulse dark-mode GST billing and sales dashboard concept',
     techStack: ['React', 'TypeScript', 'Python FastAPI', 'PostgreSQL'],
     highlights: ['One-click PDF invoices', 'Real-time sales dashboard', 'Customer ledger history'],
     accentColor: 'from-violet-500/30 via-blue-500/20 to-cyan-500/20',
@@ -195,6 +208,8 @@ export const DEMO_PROJECTS: PortfolioProject[] = [
     summary: 'High-speed product storefront with smart cart & order tracking.',
     description:
       'A sample e-commerce architecture showcasing category filtering, variant selection, persistent shopping cart, checkout flow, and merchant order management.',
+    image: '/images/services/ecommerce.jpg',
+    imageAlt: 'NovaCart online shopping storefront and cart UI concept',
     techStack: ['React', 'Tailwind CSS', 'Framer Motion', 'REST API'],
     highlights: ['Dynamic cart drawer', 'Filterable catalog', 'Order status timeline'],
     accentColor: 'from-fuchsia-500/30 via-purple-500/20 to-blue-500/20',
@@ -208,6 +223,8 @@ export const DEMO_PROJECTS: PortfolioProject[] = [
     summary: 'Role-based internal operations, task automation & client CRM.',
     description:
       'A sample enterprise operations portal built to unify team workflows, automate approval pipelines, and monitor project milestones in one place.',
+    image: '/images/services/software-solutions.jpg',
+    imageAlt: 'OpsFlow custom enterprise management portal UI concept',
     techStack: ['React', 'FastAPI', 'Supabase', 'Role-Based Auth'],
     highlights: ['Role-based access', 'Automated task triggers', 'Audit logs & exports'],
     accentColor: 'from-blue-500/30 via-cyan-500/20 to-indigo-500/20',
@@ -221,6 +238,8 @@ export const DEMO_PROJECTS: PortfolioProject[] = [
     summary: 'Animated agency & SaaS web presence optimized for Core Web Vitals.',
     description:
       'A sample responsive marketing website featuring kinetic typography, interactive pricing toggles, and lead capture workflows.',
+    image: '/images/services/web-pages.jpg',
+    imageAlt: 'Velox Studio responsive SaaS web pages concept',
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
     highlights: ['Responsive mobile-first grid', 'SEO metadata', 'Accessible motion'],
     accentColor: 'from-indigo-500/30 via-violet-500/20 to-sky-500/20',
@@ -234,6 +253,8 @@ export const DEMO_PROJECTS: PortfolioProject[] = [
     summary: 'Cross-platform Android & iOS companion with instant booking.',
     description:
       'A sample mobile UI/UX & app blueprint for clinics and service providers, featuring appointment slots, push reminders, and digital records.',
+    image: '/images/services/mobile-apps.jpg',
+    imageAlt: 'SwiftCare Android and iOS mobile app UI concept',
     techStack: ['React Native', 'TypeScript', 'FastAPI', 'Cloud Auth'],
     highlights: ['Android & iOS ready', 'Clean gesture navigation', 'Live slot availability'],
     accentColor: 'from-cyan-500/30 via-blue-500/20 to-purple-500/20',

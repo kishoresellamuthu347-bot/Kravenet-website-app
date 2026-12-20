@@ -5,19 +5,20 @@ export default {
     extend: {
       colors: {
         navy: {
-          950: '#03050f',
-          900: '#070b1d',
-          800: '#0e1530',
-          700: '#172044',
+          950: '#050608',
+          900: '#0b0d13',
+          800: '#131722',
+          700: '#1d2333',
         },
         krave: {
           purple: '#8b5cf6',
           violet: '#a855f7',
           blue: '#3b82f6',
-          cyan: '#22d3ee',
+          cyan: '#38bdf8',
         },
       },
       fontFamily: {
+        brand: ['"Syne"', '"Sora"', 'system-ui', 'sans-serif'],
         display: ['"Sora"', 'system-ui', 'sans-serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
@@ -31,7 +32,7 @@ export default {
       keyframes: {
         floatSlow: {
           '0%, 100%': { transform: 'translateY(0px) translateX(0px)' },
-          '50%': { transform: 'translateY(-14px) translateX(8px)' },
+          '50%': { transform: 'translateY(-12px) translateX(6px)' },
         },
         pulseGlow: {
           '0%, 100%': { opacity: '0.45' },
@@ -50,4 +51,3 @@ export default {
   },
   plugins: [],
 };
-

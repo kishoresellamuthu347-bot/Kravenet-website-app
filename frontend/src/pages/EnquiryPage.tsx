@@ -4,6 +4,9 @@ import {
   Briefcase,
   CheckCircle2,
   Loader2,
+  Mail,
+  MessageCircle,
+  PhoneCall,
   Send,
   ShieldCheck,
   User,
@@ -19,6 +22,7 @@ import {
 import {
   BUDGET_OPTIONS,
   CLIENT_TYPE_OPTIONS,
+  COMPANY_INFO,
   SERVICE_OPTIONS,
 } from '../data/kravenetData';
 import { ApiError } from '../services/apiClient';
@@ -186,6 +190,36 @@ export default function EnquiryPage() {
           />
 
           <ScrollReveal className="mt-10">
+            {/* Step Progress & Direct Assistance Strip */}
+            <div className="mb-6 grid gap-3 sm:grid-cols-2">
+              <div className="glass-card flex items-center gap-3 rounded-2xl border border-violet-400/25 px-4 py-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/20 font-mono text-xs font-bold text-violet-200">
+                  01
+                </span>
+                <div>
+                  <p className="font-display text-xs font-bold text-white">
+                    Client Identity
+                  </p>
+                  <p className="text-[11px] text-zinc-400">
+                    Name, Gmail, Indian mobile & category
+                  </p>
+                </div>
+              </div>
+              <div className="glass-card flex items-center gap-3 rounded-2xl border border-sky-400/25 px-4 py-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/20 font-mono text-xs font-bold text-sky-200">
+                  02
+                </span>
+                <div>
+                  <p className="font-display text-xs font-bold text-white">
+                    Project Blueprint
+                  </p>
+                  <p className="text-[11px] text-zinc-400">
+                    Service, scope, budget & timeline
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <div className="glass-card gradient-border-glow rounded-3xl p-6 sm:p-10">
               {/* Success Banner */}
               <AnimatePresence>
@@ -636,6 +670,62 @@ export default function EnquiryPage() {
                   </motion.button>
                 </div>
               </form>
+            </div>
+
+            {/* Direct Fast-Track Contact Strip */}
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <a
+                href={COMPANY_INFO.telLink}
+                className="glass-card flex items-center gap-3 rounded-2xl border border-sky-400/20 p-4 transition hover:border-sky-400/50"
+              >
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300">
+                  <PhoneCall className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-sky-300">
+                    Prefer Calling?
+                  </p>
+                  <p className="truncate text-xs font-bold text-white">
+                    {COMPANY_INFO.whatsappDisplay}
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href={COMPANY_INFO.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-card flex items-center gap-3 rounded-2xl border border-emerald-400/20 p-4 transition hover:border-emerald-400/50"
+              >
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+                  <MessageCircle className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                    WhatsApp Support
+                  </p>
+                  <p className="truncate text-xs font-bold text-white">
+                    Instant Chat
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href={COMPANY_INFO.mailtoLink}
+                className="glass-card flex items-center gap-3 rounded-2xl border border-violet-400/20 p-4 transition hover:border-violet-400/50"
+              >
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300">
+                  <Mail className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-violet-300">
+                    Email Directly
+                  </p>
+                  <p className="truncate text-xs font-bold text-white">
+                    {COMPANY_INFO.email}
+                  </p>
+                </div>
+              </a>
             </div>
           </ScrollReveal>
         </div>

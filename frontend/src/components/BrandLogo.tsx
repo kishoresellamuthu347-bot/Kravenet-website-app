@@ -11,9 +11,9 @@ export function BrandLogo({ showTagline = false }: BrandLogoProps) {
       <motion.div
         whileHover={{ scale: 1.06, rotate: 2 }}
         whileTap={{ scale: 0.96 }}
-        className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-blue-600 to-cyan-500 p-[1.5px] shadow-lg shadow-violet-500/25"
+        className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-white/40 via-violet-500/70 to-blue-500/70 p-[1px] shadow-lg shadow-black/50"
       >
-        <div className="flex h-full w-full items-center justify-center rounded-[10px] bg-navy-950/90">
+        <div className="flex h-full w-full items-center justify-center rounded-[11px] bg-navy-950/95">
           <svg
             viewBox="0 0 36 36"
             className="h-6 w-6"
@@ -22,9 +22,9 @@ export function BrandLogo({ showTagline = false }: BrandLogoProps) {
           >
             <defs>
               <linearGradient id="brandK" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#A855F7" />
-                <stop offset="55%" stopColor="#3B82F6" />
-                <stop offset="100%" stopColor="#22D3EE" />
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="50%" stopColor="#C4B5FD" />
+                <stop offset="100%" stopColor="#38BDF8" />
               </linearGradient>
             </defs>
             <path
@@ -39,11 +39,11 @@ export function BrandLogo({ showTagline = false }: BrandLogoProps) {
       </motion.div>
 
       <div className="flex flex-col">
-        <span className="font-display text-xl font-bold tracking-tight text-white transition-colors group-hover:text-cyan-200">
+        <span className="font-display text-xl font-bold tracking-tight text-white transition-colors group-hover:text-zinc-200">
           Krave<span className="gradient-text">Net</span>
         </span>
         {showTagline && (
-          <span className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+          <span className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
             Innovate. Develop. Transform.
           </span>
         )}
@@ -51,4 +51,3 @@ export function BrandLogo({ showTagline = false }: BrandLogoProps) {
     </Link>
   );
 }
-
