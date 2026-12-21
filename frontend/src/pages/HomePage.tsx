@@ -1,4 +1,5 @@
 import { ArrowRight, Check, Quote, Sparkles } from 'lucide-react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   PageTransition,
@@ -7,6 +8,7 @@ import {
   TechMarquee,
   TiltCard,
 } from '../components/MotionPrimitives';
+import { useSectionTheme } from '../hooks/useSectionTheme';
 import { ProjectMockupPreview } from '../components/ProjectMockupPreview';
 import { ServiceCard } from '../components/ServiceCard';
 import {
@@ -21,16 +23,50 @@ import { CTABanner } from '../sections/CTABanner';
 import { HeroSection } from '../sections/HeroSection';
 
 export default function HomePage() {
+  const { setScrollTheme } = useSectionTheme();
+
+  useEffect(() => {
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-bg-theme]'),
+    );
+    if (sections.length === 0) return;
+
+    let lastTheme: string | null = null;
+
+    const updateThemeFromScroll = () => {
+      const focusPoint = window.innerHeight * 0.42;
+      let activeKey = sections[0].dataset.bgTheme ?? 'home-hero';
+
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= focusPoint) {
+          activeKey = section.dataset.bgTheme ?? activeKey;
+        }
+      }
+
+      if (activeKey !== lastTheme) {
+        lastTheme = activeKey;
+        setScrollTheme(activeKey);
+      }
+    };
+
+    updateThemeFromScroll();
+    window.addEventListener('scroll', updateThemeFromScroll, { passive: true });
+    return () => window.removeEventListener('scroll', updateThemeFromScroll);
+  }, [setScrollTheme]);
+
   return (
     <PageTransition>
       {/* 1. Hero Section */}
-      <HeroSection />
+      <div data-bg-theme="home-hero">
+        <HeroSection />
+      </div>
 
       {/* Continuous Tech Stack Strip */}
       <TechMarquee />
 
       {/* 2. Company Introduction */}
-      <section className="py-16">
+      <section data-bg-theme="home-about" className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="glass-card rounded-3xl p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-12">
@@ -63,7 +99,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. Services Preview */}
-      <section className="py-20">
+      <section data-bg-theme="home-services" className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="What We Build"
@@ -83,7 +119,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. Why Choose KraveNet */}
-      <section className="py-20">
+      <section data-bg-theme="home-process" className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="Why Choose KraveNet"
@@ -147,7 +183,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. Featured Projects (Clearly Labeled Sample / Demo) */}
-      <section className="py-20">
+      <section data-bg-theme="home-portfolio" className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="Sample / Demo Showcase"
@@ -248,7 +284,9 @@ export default function HomePage() {
       </section>
 
       {/* 8. Contact CTA */}
-      <CTABanner />
+      <div data-bg-theme="home-cta">
+        <CTABanner />
+      </div>
     </PageTransition>
   );
 }

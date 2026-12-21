@@ -42,7 +42,7 @@ export default function AboutPage() {
 
           {/* Vision & Mission */}
           <div className="mt-14 grid gap-6 md:grid-cols-2">
-            <ScrollReveal direction="left">
+            <ScrollReveal direction="up" className="min-w-0">
               <div className="glass-card gradient-border-glow h-full rounded-3xl p-7 sm:p-9">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300">
                   <Compass className="h-6 w-6" />
@@ -58,7 +58,7 @@ export default function AboutPage() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal direction="right">
+            <ScrollReveal direction="up" delay={0.08} className="min-w-0">
               <div className="glass-card gradient-border-glow h-full rounded-3xl p-7 sm:p-9">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300">
                   <Target className="h-6 w-6" />

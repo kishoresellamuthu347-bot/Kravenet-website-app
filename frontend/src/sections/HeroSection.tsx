@@ -69,8 +69,22 @@ export function HeroSection() {
             Technology & Software Development Studio
           </span>
 
+          {/* Official KraveNet Logo Mark */}
+          <motion.div
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="mx-auto mt-6 flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-white/20 bg-[#050d21] shadow-2xl shadow-blue-500/20 sm:h-28 sm:w-28"
+          >
+            <img
+              src="/images/kravenet-logo.jpg"
+              alt="KraveNet Official Logo"
+              className="h-full w-full scale-110 object-cover"
+            />
+          </motion.div>
+
           {/* Giant Company Name in Syne Display Font */}
-          <h1 className="mt-7 font-brand text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl md:text-8xl lg:text-[6.75rem]">
+          <h1 className="mt-5 font-brand text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl md:text-8xl lg:text-[6.25rem]">
             Krave<span className="gradient-text">Net</span>
           </h1>
 

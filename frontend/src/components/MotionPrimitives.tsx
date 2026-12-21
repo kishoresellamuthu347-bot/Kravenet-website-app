@@ -8,6 +8,7 @@ import {
 import { useEffect } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useSectionTheme } from '../hooks/useSectionTheme';
 
 interface PageTransitionProps {
   children: ReactNode;
@@ -46,8 +47,8 @@ export function ScrollReveal({
   const offsets = {
     up: { y: 24, x: 0 },
     down: { y: -24, x: 0 },
-    left: { x: 28, y: 0 },
-    right: { x: -28, y: 0 },
+    left: { x: 20, y: 0 },
+    right: { x: -20, y: 0 },
     none: { x: 0, y: 0 },
   };
 
@@ -57,7 +58,7 @@ export function ScrollReveal({
     <motion.div
       initial={{ opacity: 0, ...initialOffset }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
+      viewport={{ once: true, amount: 0.14 }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
@@ -107,8 +108,8 @@ export function TiltCard({ children, className = '' }: TiltCardProps) {
 }
 
 /**
- * Route-specific color moods blended smoothly over the monochrome plexus video
- * so every page feels distinct while keeping obsidian contrast high.
+ * Route-specific and Home-scroll-section color moods blended smoothly over
+ * the monochrome plexus video.
  */
 interface PageColorTheme {
   baseTint: string;
@@ -117,49 +118,85 @@ interface PageColorTheme {
 }
 
 const PAGE_COLOR_THEMES: Record<string, PageColorTheme> = {
+  // Route Themes
   '/': {
     baseTint: 'rgba(88, 28, 135, 0.34)',
-    orbPrimary: 'rgba(139, 92, 246, 0.32)',
-    orbSecondary: 'rgba(37, 99, 235, 0.28)',
+    orbPrimary: 'rgba(139, 92, 246, 0.34)',
+    orbSecondary: 'rgba(37, 99, 235, 0.30)',
   },
   '/about': {
-    baseTint: 'rgba(157, 23, 77, 0.32)',
-    orbPrimary: 'rgba(236, 72, 153, 0.28)',
-    orbSecondary: 'rgba(99, 102, 241, 0.26)',
+    baseTint: 'rgba(157, 23, 77, 0.34)',
+    orbPrimary: 'rgba(236, 72, 153, 0.30)',
+    orbSecondary: 'rgba(99, 102, 241, 0.28)',
   },
   '/services': {
-    baseTint: 'rgba(3, 105, 161, 0.34)',
-    orbPrimary: 'rgba(14, 165, 233, 0.32)',
-    orbSecondary: 'rgba(99, 102, 241, 0.26)',
+    baseTint: 'rgba(3, 105, 161, 0.36)',
+    orbPrimary: 'rgba(14, 165, 233, 0.34)',
+    orbSecondary: 'rgba(99, 102, 241, 0.28)',
   },
   '/portfolio': {
-    baseTint: 'rgba(4, 120, 87, 0.32)',
-    orbPrimary: 'rgba(16, 185, 129, 0.30)',
-    orbSecondary: 'rgba(56, 189, 248, 0.24)',
+    baseTint: 'rgba(4, 120, 87, 0.34)',
+    orbPrimary: 'rgba(16, 185, 129, 0.32)',
+    orbSecondary: 'rgba(56, 189, 248, 0.26)',
   },
   '/contact': {
-    baseTint: 'rgba(15, 118, 110, 0.32)',
-    orbPrimary: 'rgba(20, 184, 166, 0.30)',
-    orbSecondary: 'rgba(59, 130, 246, 0.24)',
+    baseTint: 'rgba(15, 118, 110, 0.34)',
+    orbPrimary: 'rgba(20, 184, 166, 0.32)',
+    orbSecondary: 'rgba(59, 130, 246, 0.26)',
   },
   '/enquiry': {
     baseTint: 'rgba(107, 33, 168, 0.36)',
-    orbPrimary: 'rgba(168, 85, 247, 0.32)',
-    orbSecondary: 'rgba(59, 130, 246, 0.28)',
+    orbPrimary: 'rgba(168, 85, 247, 0.34)',
+    orbSecondary: 'rgba(59, 130, 246, 0.30)',
   },
   '/admin/login': {
-    baseTint: 'rgba(51, 65, 85, 0.32)',
-    orbPrimary: 'rgba(139, 92, 246, 0.24)',
+    baseTint: 'rgba(51, 65, 85, 0.34)',
+    orbPrimary: 'rgba(139, 92, 246, 0.26)',
     orbSecondary: 'rgba(148, 163, 184, 0.22)',
   },
   '/admin/dashboard': {
-    baseTint: 'rgba(30, 58, 138, 0.32)',
-    orbPrimary: 'rgba(59, 130, 246, 0.28)',
-    orbSecondary: 'rgba(139, 92, 246, 0.24)',
+    baseTint: 'rgba(30, 58, 138, 0.34)',
+    orbPrimary: 'rgba(59, 130, 246, 0.30)',
+    orbSecondary: 'rgba(139, 92, 246, 0.26)',
+  },
+
+  // Home Scroll-Section Themes
+  'home-hero': {
+    baseTint: 'rgba(88, 28, 135, 0.36)',
+    orbPrimary: 'rgba(139, 92, 246, 0.36)',
+    orbSecondary: 'rgba(37, 99, 235, 0.30)',
+  },
+  'home-about': {
+    baseTint: 'rgba(157, 23, 77, 0.34)',
+    orbPrimary: 'rgba(236, 72, 153, 0.30)',
+    orbSecondary: 'rgba(99, 102, 241, 0.28)',
+  },
+  'home-services': {
+    baseTint: 'rgba(3, 105, 161, 0.36)',
+    orbPrimary: 'rgba(14, 165, 233, 0.34)',
+    orbSecondary: 'rgba(99, 102, 241, 0.28)',
+  },
+  'home-process': {
+    baseTint: 'rgba(67, 56, 202, 0.36)',
+    orbPrimary: 'rgba(124, 58, 237, 0.32)',
+    orbSecondary: 'rgba(56, 189, 248, 0.28)',
+  },
+  'home-portfolio': {
+    baseTint: 'rgba(4, 120, 87, 0.34)',
+    orbPrimary: 'rgba(16, 185, 129, 0.32)',
+    orbSecondary: 'rgba(56, 189, 248, 0.26)',
+  },
+  'home-cta': {
+    baseTint: 'rgba(15, 118, 110, 0.36)',
+    orbPrimary: 'rgba(20, 184, 166, 0.32)',
+    orbSecondary: 'rgba(139, 92, 246, 0.28)',
   },
 };
 
-function getThemeForPath(pathname: string): PageColorTheme {
+function getTheme(pathname: string, activeThemeKey: string | null): PageColorTheme {
+  if (activeThemeKey && PAGE_COLOR_THEMES[activeThemeKey]) {
+    return PAGE_COLOR_THEMES[activeThemeKey];
+  }
   return PAGE_COLOR_THEMES[pathname] ?? PAGE_COLOR_THEMES['/'];
 }
 
@@ -198,7 +235,8 @@ export function CursorSpotlight() {
 export function AnimatedBackground() {
   const prefersReduced = useReducedMotion();
   const { pathname } = useLocation();
-  const theme = getThemeForPath(pathname);
+  const { activeThemeKey } = useSectionTheme();
+  const theme = getTheme(pathname, activeThemeKey);
 
   return (
     <div
@@ -219,22 +257,22 @@ export function AnimatedBackground() {
         </video>
       )}
 
-      {/* Per-page Dynamic Color Wash over the silver plexus mesh */}
+      {/* Dynamic Route & Scroll-Section Color Wash over the silver plexus mesh */}
       <motion.div
         animate={{ backgroundColor: theme.baseTint }}
-        transition={{ duration: 0.85, ease: 'easeInOut' }}
-        className="absolute inset-0 opacity-55"
+        transition={{ duration: 0.75, ease: 'easeInOut' }}
+        className="absolute inset-0 opacity-60"
       />
       <motion.div
         animate={{ backgroundColor: theme.orbPrimary }}
-        transition={{ duration: 0.85, ease: 'easeInOut' }}
+        transition={{ duration: 0.75, ease: 'easeInOut' }}
         className="absolute inset-0 opacity-35 mix-blend-color"
       />
 
       {/* Balanced Obsidian Vignette keeping text super readable */}
       <div className="plexus-vignette absolute inset-0" />
 
-      {/* Top-left route-themed ambient aura */}
+      {/* Top-left dynamic ambient aura */}
       <motion.div
         animate={
           prefersReduced
@@ -246,14 +284,14 @@ export function AnimatedBackground() {
               }
         }
         transition={{
-          backgroundColor: { duration: 0.85, ease: 'easeInOut' },
+          backgroundColor: { duration: 0.75, ease: 'easeInOut' },
           x: { duration: 18, repeat: Infinity, ease: 'easeInOut' },
           y: { duration: 18, repeat: Infinity, ease: 'easeInOut' },
         }}
         className="absolute -left-28 -top-28 h-[28rem] w-[28rem] rounded-full blur-[135px]"
       />
 
-      {/* Bottom-right route-themed ambient aura */}
+      {/* Bottom-right dynamic ambient aura */}
       <motion.div
         animate={
           prefersReduced
@@ -265,7 +303,7 @@ export function AnimatedBackground() {
               }
         }
         transition={{
-          backgroundColor: { duration: 0.85, ease: 'easeInOut' },
+          backgroundColor: { duration: 0.75, ease: 'easeInOut' },
           x: { duration: 22, repeat: Infinity, ease: 'easeInOut' },
           y: { duration: 22, repeat: Infinity, ease: 'easeInOut' },
         }}

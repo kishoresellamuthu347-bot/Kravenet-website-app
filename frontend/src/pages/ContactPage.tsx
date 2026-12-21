@@ -80,21 +80,21 @@ export default function ContactPage() {
             subtitle="Call us directly, chat on WhatsApp, send an email to our official Gmail, or submit a structured Project Enquiry for a detailed proposal."
           />
 
-          <div className="mt-14 grid gap-8 lg:grid-cols-12">
+          <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-12 lg:gap-8">
             {/* Distinct Direct Contact Cards (Mail, Call, WhatsApp, Availability) */}
-            <ScrollReveal direction="left" className="space-y-4 lg:col-span-5">
+            <ScrollReveal direction="up" className="min-w-0 space-y-4 lg:col-span-5">
               {/* 1. Official Gmail Card */}
-              <div className="glass-card rounded-2xl border border-violet-400/25 bg-gradient-to-br from-violet-600/15 via-black/60 to-black/80 p-5 transition hover:-translate-y-0.5 hover:border-violet-400/50">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3.5 min-w-0">
+              <div className="glass-card min-w-0 rounded-2xl border border-violet-400/25 bg-gradient-to-br from-violet-600/15 via-black/60 to-black/80 p-4 sm:p-5 transition hover:-translate-y-0.5 hover:border-violet-400/50">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/20 text-violet-200">
                       <Mail className="h-5 w-5" />
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-violet-300">
                         Official Gmail
                       </span>
-                      <p className="mt-0.5 truncate font-display text-base font-bold text-white sm:text-lg">
+                      <p className="mt-0.5 break-all font-display text-sm font-bold text-white sm:text-base">
                         {COMPANY_INFO.email}
                       </p>
                     </div>
@@ -128,17 +128,17 @@ export default function ContactPage() {
               </div>
 
               {/* 2. Direct Phone Call Card */}
-              <div className="glass-card rounded-2xl border border-sky-400/25 bg-gradient-to-br from-sky-600/15 via-black/60 to-black/80 p-5 transition hover:-translate-y-0.5 hover:border-sky-400/50">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3.5">
+              <div className="glass-card min-w-0 rounded-2xl border border-sky-400/25 bg-gradient-to-br from-sky-600/15 via-black/60 to-black/80 p-4 sm:p-5 transition hover:-translate-y-0.5 hover:border-sky-400/50">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-500/20 text-sky-200">
                       <PhoneCall className="h-5 w-5" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-sky-300">
                         Direct Call Line
                       </span>
-                      <p className="mt-0.5 font-display text-lg font-bold text-white">
+                      <p className="mt-0.5 font-display text-base font-bold text-white sm:text-lg">
                         {COMPANY_INFO.whatsappDisplay}
                       </p>
                     </div>
@@ -172,22 +172,22 @@ export default function ContactPage() {
               </div>
 
               {/* 3. WhatsApp Business Card */}
-              <div className="glass-card rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-600/15 via-black/60 to-black/80 p-5 transition hover:-translate-y-0.5 hover:border-emerald-400/50">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3.5">
+              <div className="glass-card min-w-0 rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-600/15 via-black/60 to-black/80 p-4 sm:p-5 transition hover:-translate-y-0.5 hover:border-emerald-400/50">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-500/20 text-emerald-200">
                       <MessageCircle className="h-5 w-5" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
                         WhatsApp Instant Chat
                       </span>
-                      <p className="mt-0.5 font-display text-lg font-bold text-white">
+                      <p className="mt-0.5 font-display text-base font-bold text-white sm:text-lg">
                         {COMPANY_INFO.whatsappDisplay}
                       </p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-200">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-200">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
                     Fast Reply
                   </span>
@@ -204,12 +204,12 @@ export default function ContactPage() {
               </div>
 
               {/* 4. Location & Enquiry Redirect */}
-              <div className="glass-card rounded-2xl p-5">
-                <div className="flex items-start gap-3.5">
+              <div className="glass-card min-w-0 rounded-2xl p-4 sm:p-5">
+                <div className="flex items-start gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-zinc-200">
                     <MapPin className="h-5 w-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="font-display text-sm font-bold text-white">
                       {COMPANY_INFO.location}
                     </p>
@@ -229,8 +229,8 @@ export default function ContactPage() {
             </ScrollReveal>
 
             {/* Quick Contact Form */}
-            <ScrollReveal direction="right" className="lg:col-span-7">
-              <div className="glass-card gradient-border-glow rounded-3xl p-6 sm:p-8">
+            <ScrollReveal direction="up" delay={0.08} className="min-w-0 lg:col-span-7">
+              <div className="glass-card gradient-border-glow rounded-3xl p-5 sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                   <div>
                     <span className="font-mono text-[11px] uppercase tracking-widest text-sky-300">
