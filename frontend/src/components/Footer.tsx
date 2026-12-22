@@ -44,8 +44,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/portfolio" className="transition hover:text-cyan-300">
-                  Portfolio
+                <Link to="/support" className="transition hover:text-cyan-300">
+                  Support & Care
                 </Link>
               </li>
               <li>
@@ -65,7 +65,7 @@ export function Footer() {
               {SERVICES.map((service) => (
                 <li key={service.id}>
                   <Link
-                    to={`/services#${service.id}`}
+                    to={`/services/${service.id}`}
                     className="transition hover:text-cyan-300"
                   >
                     {service.title}

@@ -59,3 +59,11 @@ export async function submitProjectEnquiry(
     createdAt: data.created_at,
   };
 }
+
+/**
+ * Silently pings the backend health endpoint so free-tier hosting (Render)
+ * wakes up while the client fills out the enquiry form.
+ */
+export function wakeUpBackend(): void {
+  apiRequest<{ status: string }>('/api/health').catch(() => undefined);
+}

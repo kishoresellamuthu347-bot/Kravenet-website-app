@@ -16,7 +16,7 @@ export function BrandLogo({ showTagline = false }: BrandLogoProps) {
         <img
           src="/images/kravenet-logo.jpg"
           alt="KraveNet Logo"
-          className="h-full w-full scale-125 rounded-[10px] object-cover"
+          className="h-full w-full rounded-[10px] object-contain"
         />
       </motion.div>
 

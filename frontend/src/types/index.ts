@@ -19,6 +19,18 @@ export type BudgetOption =
   | 'Above ₹1,00,000'
   | 'Not Decided';
 
+export interface ServiceBuildStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface ServiceToolDetail {
+  name: string;
+  role: string;
+  purpose: string;
+}
+
 export interface ServiceItem {
   id: string;
   title: string;
@@ -32,6 +44,9 @@ export interface ServiceItem {
   features: string[];
   technologies: string[];
   idealFor: string;
+  estimatedTimeline: string;
+  buildSteps: ServiceBuildStep[];
+  toolStack: ServiceToolDetail[];
   accentGradient: string;
 }
 
@@ -58,13 +73,12 @@ export interface PortfolioProject {
   isDemo: true;
 }
 
-export interface TestimonialItem {
+export interface ClientCommitmentItem {
   id: string;
-  name: string;
-  role: string;
-  quote: string;
-  projectType: string;
-  isDemo: true;
+  badge: string;
+  title: string;
+  description: string;
+  highlight: string;
 }
 
 export interface ProcessStep {

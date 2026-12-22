@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Quote, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -6,16 +6,14 @@ import {
   ScrollReveal,
   SectionHeader,
   TechMarquee,
-  TiltCard,
 } from '../components/MotionPrimitives';
 import { useSectionTheme } from '../hooks/useSectionTheme';
-import { ProjectMockupPreview } from '../components/ProjectMockupPreview';
 import { ServiceCard } from '../components/ServiceCard';
 import {
+  CLIENT_COMMITMENTS,
   COMPANY_INFO,
-  DEMO_PROJECTS,
-  DEMO_TESTIMONIALS,
   DEVELOPMENT_PROCESS,
+  MAINTENANCE_PLANS,
   SERVICES,
   WHY_CHOOSE_ITEMS,
 } from '../data/kravenetData';
@@ -182,99 +180,118 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Featured Projects (Clearly Labeled Sample / Demo) */}
+      {/* 6. Post-Launch Care & Maintenance */}
       <section data-bg-theme="home-portfolio" className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            badge="Sample / Demo Showcase"
-            title="Featured"
-            highlight="concept blueprints"
-            subtitle="Representative sample projects illustrating our UI craft and full-stack capabilities. Clearly marked as demo concepts until real client case studies are published."
+            badge="Support & Maintenance"
+            title="Post-launch"
+            highlight="care & scaling"
+            subtitle="Every KraveNet build includes 3–4 months of complimentary launch maintenance, with flexible ongoing care and individual feature add-ons as your business grows."
           />
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {DEMO_PROJECTS.slice(0, 3).map((project, idx) => (
-              <ScrollReveal key={project.id} delay={idx * 0.07}>
-                <TiltCard className="flex h-full flex-col justify-between p-5">
-                  <div>
-                    <ProjectMockupPreview project={project} />
-                    <div className="mt-5 flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-xs font-medium text-violet-300">
-                        {project.category}
-                      </span>
-                      <span className="text-[11px] font-mono text-amber-300">
-                        Demo Concept
-                      </span>
-                    </div>
-                    <h3 className="mt-3 font-display text-lg font-bold text-white">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-slate-300">
-                      {project.summary}
-                    </p>
-                  </div>
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            {MAINTENANCE_PLANS.map((plan, idx) => {
+              const isEmerald = plan.accent === 'emerald';
+              return (
+                <ScrollReveal key={plan.id} delay={idx * 0.08}>
+                  <div
+                    className={`glass-card flex h-full flex-col justify-between p-7 transition duration-300 ${
+                      isEmerald
+                        ? 'border-emerald-500/25 hover:border-emerald-400/50'
+                        : 'border-sky-500/25 hover:border-sky-400/50'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <span
+                          className={`rounded-full border px-3 py-1 text-xs font-semibold ${
+                            isEmerald
+                              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                              : 'border-sky-500/30 bg-sky-500/10 text-sky-300'
+                          }`}
+                        >
+                          {plan.badge}
+                        </span>
+                        <span className="font-mono text-xs text-slate-400">
+                          {plan.subtitle}
+                        </span>
+                      </div>
 
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-4">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md bg-navy-950/90 px-2 py-1 font-mono text-[11px] text-slate-300 border border-white/5"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                      <h3 className="mt-4 font-display text-2xl font-bold text-white">
+                        {plan.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                        {plan.description}
+                      </p>
+
+                      <ul className="mt-5 space-y-2.5 border-t border-slate-800/80 pt-5">
+                        {plan.points.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-2.5 text-sm text-slate-200"
+                          >
+                            <CheckCircle2
+                              className={`mt-0.5 h-4 w-4 shrink-0 ${
+                                isEmerald ? 'text-emerald-400' : 'text-sky-400'
+                              }`}
+                            />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                </TiltCard>
-              </ScrollReveal>
-            ))}
+                </ScrollReveal>
+              );
+            })}
           </div>
 
           <div className="mt-10 text-center">
             <Link
-              to="/portfolio"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-navy-900/70 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-violet-400 hover:text-white"
+              to="/support"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-navy-900/70 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-emerald-400 hover:text-white"
             >
-              View All Sample Projects
+              Explore Support & Extra Feature Add-Ons
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 7. Client Testimonials (Clearly Labeled Sample / Demo) */}
+      {/* 7. Our Startup Commitments */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            badge="Sample / Demo Feedback"
-            title="Designed for"
+            badge="Our Promise"
+            title="Built for"
             highlight="client confidence"
-            subtitle="Illustrative sample testimonials showing the product standards we deliver. Real client reviews will replace these demo cards as engagements go live."
+            subtitle="As a founder-led engineering studio, here is what we guarantee to every individual, startup, and business partner from day one."
           />
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {DEMO_TESTIMONIALS.map((item, idx) => (
+            {CLIENT_COMMITMENTS.map((item, idx) => (
               <ScrollReveal key={item.id} delay={idx * 0.08}>
-                <div className="glass-card flex h-full flex-col justify-between rounded-2xl p-6">
+                <div className="glass-card gradient-border-glow flex h-full flex-col justify-between rounded-2xl p-6 sm:p-7">
                   <div>
-                    <div className="flex items-center justify-between">
-                      <Quote className="h-6 w-6 text-violet-400/70" />
-                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-200">
-                        <Sparkles className="h-3 w-3" />
-                        Sample Demo
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-sky-300">
+                        {item.badge}
                       </span>
+                      <ShieldCheck className="h-5 w-5 text-violet-400" />
                     </div>
-                    <p className="mt-4 text-sm leading-relaxed text-slate-300">
-                      “{item.quote}”
+                    <h3 className="mt-4 font-display text-lg font-bold text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                      {item.description}
                     </p>
                   </div>
-                  <div className="mt-6 border-t border-slate-800/80 pt-4">
-                    <p className="font-display text-sm font-bold text-white">
-                      {item.name}
-                    </p>
-                    <p className="text-xs text-slate-400">{item.role}</p>
-                    <p className="mt-1 font-mono text-[11px] text-cyan-300">
-                      {item.projectType}
-                    </p>
+                  <div className="mt-6 border-t border-white/10 pt-4">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-300">
+                      <Check className="h-3.5 w-3.5" />
+                      {item.highlight}
+                    </span>
                   </div>
                 </div>
               </ScrollReveal>

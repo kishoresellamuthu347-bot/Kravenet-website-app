@@ -134,7 +134,7 @@ const PAGE_COLOR_THEMES: Record<string, PageColorTheme> = {
     orbPrimary: 'rgba(14, 165, 233, 0.34)',
     orbSecondary: 'rgba(99, 102, 241, 0.28)',
   },
-  '/portfolio': {
+  '/support': {
     baseTint: 'rgba(4, 120, 87, 0.34)',
     orbPrimary: 'rgba(16, 185, 129, 0.32)',
     orbSecondary: 'rgba(56, 189, 248, 0.26)',
@@ -196,6 +196,9 @@ const PAGE_COLOR_THEMES: Record<string, PageColorTheme> = {
 function getTheme(pathname: string, activeThemeKey: string | null): PageColorTheme {
   if (activeThemeKey && PAGE_COLOR_THEMES[activeThemeKey]) {
     return PAGE_COLOR_THEMES[activeThemeKey];
+  }
+  if (pathname.startsWith('/services/')) {
+    return PAGE_COLOR_THEMES['/services'];
   }
   return PAGE_COLOR_THEMES[pathname] ?? PAGE_COLOR_THEMES['/'];
 }

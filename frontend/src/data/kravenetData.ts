@@ -1,11 +1,11 @@
 import type {
   BudgetOption,
+  ClientCommitmentItem,
   ClientType,
   PortfolioProject,
   ProcessStep,
   ServiceItem,
   ServiceOption,
-  TestimonialItem,
 } from '../types';
 
 export const COMPANY_INFO = {
@@ -42,6 +42,35 @@ export const SERVICES: ServiceItem[] = [
     ],
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'SEO Optimization'],
     idealFor: 'Startups, creators, local businesses & growing brands',
+    estimatedTimeline: '1 – 3 Weeks',
+    buildSteps: [
+      {
+        step: '01',
+        title: 'Wireframe & Brand Layout',
+        description: 'Structure page sections, conversion goals, and responsive mobile-first grids.',
+      },
+      {
+        step: '02',
+        title: 'Interactive UI & Motion',
+        description: 'Craft clean glassmorphic components, typography, and smooth Framer Motion reveals.',
+      },
+      {
+        step: '03',
+        title: 'Forms, SEO & Speed Tuning',
+        description: 'Add validated contact/lead forms, semantic meta tags, and asset optimization.',
+      },
+      {
+        step: '04',
+        title: 'Cross-Device QA & Launch',
+        description: 'Test on mobile/desktop viewports and deploy to fast edge hosting like Vercel.',
+      },
+    ],
+    toolStack: [
+      { name: 'React + TypeScript', role: 'Frontend Core', purpose: 'Modular, bug-resistant components with instant page transitions.' },
+      { name: 'Tailwind CSS', role: 'Design System', purpose: 'Pixel-sharp responsive layouts across phones, tablets, and desktops.' },
+      { name: 'Framer Motion', role: 'Animation Engine', purpose: 'Smooth scroll reveals and micro-interactions respecting accessibility.' },
+      { name: 'Vercel Edge', role: 'Hosting & CDN', purpose: 'Global HTTPS delivery with sub-second page load speeds.' },
+    ],
     accentGradient: 'from-violet-500 to-blue-500',
   },
   {
@@ -64,6 +93,35 @@ export const SERVICES: ServiceItem[] = [
     ],
     technologies: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'REST APIs'],
     idealFor: 'Operations teams, growing enterprises & SaaS founders',
+    estimatedTimeline: '3 – 8 Weeks',
+    buildSteps: [
+      {
+        step: '01',
+        title: 'Workflow & Data Modeling',
+        description: 'Map user roles, permissions, and relational PostgreSQL tables for your operations.',
+      },
+      {
+        step: '02',
+        title: 'Secure FastAPI Backend',
+        description: 'Build validated REST endpoints, business rules, and automated background tasks.',
+      },
+      {
+        step: '03',
+        title: 'Role-Based Admin & Dashboards',
+        description: 'Create clean React dashboards for staff, managers, and real-time analytics.',
+      },
+      {
+        step: '04',
+        title: 'Security Audit & Cloud Deploy',
+        description: 'Verify authentication, Row Level Security (RLS), and deploy with monitoring.',
+      },
+    ],
+    toolStack: [
+      { name: 'Python & FastAPI', role: 'Backend API', purpose: 'High-speed async REST APIs with automatic Pydantic validation.' },
+      { name: 'React & TypeScript', role: 'Web Portal UI', purpose: 'Fast, typed dashboards with search, filters, and data tables.' },
+      { name: 'Supabase PostgreSQL', role: 'Database & Auth', purpose: 'Reliable relational storage with Row Level Security and JWT auth.' },
+      { name: 'Render + Vercel', role: 'Cloud Hosting', purpose: 'Separated scalable hosting for API and frontend.' },
+    ],
     accentGradient: 'from-blue-500 to-cyan-400',
   },
   {
@@ -86,6 +144,35 @@ export const SERVICES: ServiceItem[] = [
     ],
     technologies: ['React', 'Python', 'PostgreSQL', 'PDF Generation', 'Analytics Charts'],
     idealFor: 'Retail stores, wholesalers, service agencies & clinics',
+    estimatedTimeline: '2 – 5 Weeks',
+    buildSteps: [
+      {
+        step: '01',
+        title: 'Invoice & Tax Schema',
+        description: 'Design itemized billing, GST/tax calculation, and customer ledger database models.',
+      },
+      {
+        step: '02',
+        title: 'Rapid Billing Interface',
+        description: 'Build keyboard-friendly invoice creation with instant totals and discount rules.',
+      },
+      {
+        step: '03',
+        title: 'PDF Export & Sales Reports',
+        description: 'Generate downloadable invoices plus daily, monthly, and overdue payment reports.',
+      },
+      {
+        step: '04',
+        title: 'Cloud Sync & Backup',
+        description: 'Secure multi-device access with encrypted authentication and automated backups.',
+      },
+    ],
+    toolStack: [
+      { name: 'React + TypeScript', role: 'Billing Workspace', purpose: 'Zero-lag item entry, live tax calculation, and clean tables.' },
+      { name: 'Python FastAPI', role: 'Calculation & PDF Engine', purpose: 'Server-verified totals and structured PDF invoice generation.' },
+      { name: 'PostgreSQL', role: 'Financial Ledger', purpose: 'ACID-compliant storage ensuring every invoice and payment stays accurate.' },
+      { name: 'Analytics Charts', role: 'Business Insights', purpose: 'Visual revenue, top-product, and cashflow summaries.' },
+    ],
     accentGradient: 'from-purple-500 to-indigo-500',
   },
   {
@@ -109,6 +196,35 @@ export const SERVICES: ServiceItem[] = [
     ],
     technologies: ['React', 'TypeScript', 'FastAPI', 'Razorpay / Stripe', 'Supabase'],
     idealFor: 'D2C brands, retail businesses & specialty marketplaces',
+    estimatedTimeline: '3 – 6 Weeks',
+    buildSteps: [
+      {
+        step: '01',
+        title: 'Catalog & Cart Architecture',
+        description: 'Structure product categories, variants, pricing, and inventory tracking.',
+      },
+      {
+        step: '02',
+        title: 'Storefront & Shopping Cart UI',
+        description: 'Build fast product filtering, search, wishlist, and slide-out cart experience.',
+      },
+      {
+        step: '03',
+        title: 'Payment Gateway & Webhooks',
+        description: 'Integrate Razorpay/Stripe checkout with server-side payment signature verification.',
+      },
+      {
+        step: '04',
+        title: 'Order Management Dashboard',
+        description: 'Equip your team with order status updates, tracking, and stock alerts.',
+      },
+    ],
+    toolStack: [
+      { name: 'React + Tailwind CSS', role: 'Storefront UI', purpose: 'Mobile-first product discovery and frictionless checkout.' },
+      { name: 'FastAPI Backend', role: 'Order & Payment API', purpose: 'Secure price validation, cart totals, and payment webhook handling.' },
+      { name: 'Razorpay / Stripe', role: 'Payments', purpose: 'UPI, cards, netbanking, and wallets with instant confirmation.' },
+      { name: 'Supabase PostgreSQL', role: 'Catalog & Orders DB', purpose: 'Real-time stock counts, order history, and protected admin access.' },
+    ],
     accentGradient: 'from-fuchsia-500 to-blue-500',
   },
   {
@@ -131,6 +247,35 @@ export const SERVICES: ServiceItem[] = [
     ],
     technologies: ['React Native', 'Flutter', 'TypeScript', 'REST APIs', 'Firebase / Supabase'],
     idealFor: 'Consumer startups, on-demand services & mobile-first teams',
+    estimatedTimeline: '4 – 10 Weeks',
+    buildSteps: [
+      {
+        step: '01',
+        title: 'Mobile UX & Screen Flows',
+        description: 'Design thumb-friendly navigation, onboarding, and interactive screen prototypes.',
+      },
+      {
+        step: '02',
+        title: 'Cross-Platform App Build',
+        description: 'Develop Android & iOS screens with smooth gestures and native device features.',
+      },
+      {
+        step: '03',
+        title: 'API, Auth & Push Alerts',
+        description: 'Connect secure REST APIs, user login, and real-time push notifications.',
+      },
+      {
+        step: '04',
+        title: 'Store Testing & Publishing',
+        description: 'Test on physical Android/iOS devices and prepare Play Store / App Store builds.',
+      },
+    ],
+    toolStack: [
+      { name: 'React Native / Flutter', role: 'Mobile Framework', purpose: 'Single codebase delivering smooth native performance on Android & iOS.' },
+      { name: 'TypeScript', role: 'App Reliability', purpose: 'Strong typing across screens, API responses, and state management.' },
+      { name: 'FastAPI REST API', role: 'Cloud Backend', purpose: 'Centralized business logic, validation, and secure data sync.' },
+      { name: 'Supabase / Firebase', role: 'Auth & Notifications', purpose: 'User authentication, cloud storage, and push notification delivery.' },
+    ],
     accentGradient: 'from-cyan-400 to-violet-500',
   },
 ];
@@ -263,33 +408,68 @@ export const DEMO_PROJECTS: PortfolioProject[] = [
   },
 ];
 
-export const DEMO_TESTIMONIALS: TestimonialItem[] = [
+export const MAINTENANCE_PLANS = [
   {
-    id: 'demo-t1',
-    name: 'Aarav Mehta',
-    role: 'Founder, RetailFlow (Sample Persona)',
-    quote:
-      'Demonstrates the clarity and speed clients can expect from KraveNet when digitizing daily billing and inventory workflows.',
-    projectType: 'Sample Billing Software Concept',
-    isDemo: true,
+    id: 'free-launch-care',
+    badge: 'INCLUDED FREE • 3–4 MONTHS',
+    title: 'Complimentary Launch Maintenance',
+    subtitle: 'Included free with every KraveNet project after delivery',
+    description:
+      'Every website, billing software, e-commerce store, or mobile app includes 3 to 4 months of complimentary maintenance (based on project scope).',
+    points: [
+      'Bug fixes & stability monitoring',
+      'Minor text, image & layout updates',
+      'Security checks & uptime verification',
+    ],
+    accent: 'emerald' as const,
   },
   {
-    id: 'demo-t2',
-    name: 'Priya Nair',
-    role: 'Creative Lead, StudioVibe (Sample Persona)',
-    quote:
-      'Showcases how KraveNet blends dark futuristic UI craft with responsive engineering for standout startup web launches.',
-    projectType: 'Sample Business Website Concept',
-    isDemo: true,
+    id: 'extended-care',
+    badge: 'AFTER 3–4 MONTHS • PAID PLAN',
+    title: 'Extended Ongoing Maintenance',
+    subtitle: 'Flexible paid support after your free period ends',
+    description:
+      'Once your complimentary 3–4 month support window finishes, you can continue with an affordable paid maintenance plan—with zero forced lock-in.',
+    points: [
+      'Cloud hosting, SSL & database health monitoring',
+      'Regular backups & dependency security updates',
+      'Priority technical support as your business scales',
+    ],
+    accent: 'sky' as const,
+  },
+] as const;
+
+export const EXTRA_FEATURE_ADDONS: readonly string[] = [
+  'Extra pages, custom sections & UI redesigns',
+  'New admin dashboard modules, reports & analytics',
+  'Role-based access controls, automated emails & alerts',
+  'Third-party API integrations & workflow automations',
+];
+
+export const CLIENT_COMMITMENTS: ClientCommitmentItem[] = [
+  {
+    id: 'commit-1',
+    badge: '01 · Direct Access',
+    title: 'Direct Builder Communication',
+    description:
+      'Work directly with the engineering team—clear milestone updates, live preview links, and zero agency middlemen.',
+    highlight: 'Weekly live progress demos',
   },
   {
-    id: 'demo-t3',
-    name: 'Rohan Kulkarni',
-    role: 'Product Manager, QuickMart (Sample Persona)',
-    quote:
-      'Illustrates KraveNet’s structured approach to building reliable e-commerce checkout experiences and mobile-ready interfaces.',
-    projectType: 'Sample E-Commerce Concept',
-    isDemo: true,
+    id: 'commit-2',
+    badge: '02 · Full Ownership',
+    title: 'Transparent Pricing & Ownership',
+    description:
+      'Upfront project quotes tailored for individuals and startups, with full ownership of your source code, design, and data.',
+    highlight: '100% client code ownership',
+  },
+  {
+    id: 'commit-3',
+    badge: '03 · Built to Last',
+    title: 'Security & Launch Support',
+    description:
+      'Every product ships with strict input validation, protected cloud databases, and dedicated post-launch guidance.',
+    highlight: 'Security-first architecture',
   },
 ];
 

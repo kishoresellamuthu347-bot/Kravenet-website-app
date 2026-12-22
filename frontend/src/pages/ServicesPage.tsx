@@ -167,10 +167,10 @@ export default function ServicesPage() {
                     </div>
 
                     <Link
-                      to={`/enquiry?service=${encodeURIComponent(selectedService.enquiryValue)}`}
+                      to={`/services/${selectedService.id}`}
                       className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 px-5 py-3.5 text-sm font-semibold text-white shadow-xl shadow-violet-600/25 transition hover:brightness-110"
                     >
-                      Get a Quote for {selectedService.title}
+                      View Solution & Quote Details
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
                   </div>

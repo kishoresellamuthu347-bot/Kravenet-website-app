@@ -258,10 +258,10 @@ export default function ContactPage() {
                       <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
                       <div>
                         <p className="font-semibold">
-                          Your message is ready to send!
+                          Step 2: Choose how to send your message
                         </p>
-                        <p className="mt-1 text-xs text-emerald-200/80">
-                          Click below to open your pre-filled message in Gmail or WhatsApp.
+                        <p className="mt-1 text-xs text-emerald-200/85">
+                          Your message is formatted below but not sent yet. Click Gmail or WhatsApp to deliver it directly to KraveNet.
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           <a

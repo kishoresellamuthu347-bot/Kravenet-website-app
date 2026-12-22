@@ -85,8 +85,12 @@ export function ServiceCard({
         </ul>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-        {onSelectDetails ? (
+      <div
+        className={`mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4 ${
+          onSelectDetails ? 'justify-between' : 'justify-end'
+        }`}
+      >
+        {onSelectDetails && (
           <button
             type="button"
             onClick={() => onSelectDetails(service)}
@@ -94,18 +98,11 @@ export function ServiceCard({
           >
             View Details →
           </button>
-        ) : (
-          <Link
-            to={`/services#${service.id}`}
-            className="text-xs font-semibold text-zinc-200 transition hover:text-sky-300"
-          >
-            Explore Details →
-          </Link>
         )}
 
         <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
           <Link
-            to={`/enquiry?service=${encodeURIComponent(service.enquiryValue)}`}
+            to={`/services/${service.id}`}
             className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-3.5 py-2 text-xs font-semibold text-white ring-1 ring-white/15 shadow-md shadow-violet-600/20 transition hover:brightness-110"
           >
             {compact ? 'Get Quote' : 'Get a Quote'}

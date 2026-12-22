@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   User,
 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
@@ -28,6 +28,7 @@ import {
 import { ApiError } from '../services/apiClient';
 import {
   submitProjectEnquiry,
+  wakeUpBackend,
   type EnquirySubmissionResult,
 } from '../services/enquiryService';
 import type {
@@ -94,6 +95,10 @@ export default function EnquiryPage() {
     useState<EnquirySubmissionResult | null>(null);
 
   const lastSubmittedHashRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    wakeUpBackend();
+  }, []);
 
   function updateField<K extends keyof ProjectEnquiryFormData>(
     field: K,

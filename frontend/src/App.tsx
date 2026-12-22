@@ -14,7 +14,8 @@ import { MainLayout } from './layouts/MainLayout';
 const HomePage = lazy(() => import('./pages/HomePage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
-const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
+const ServiceQuotePage = lazy(() => import('./pages/ServiceQuotePage'));
+const SupportPage = lazy(() => import('./pages/SupportPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const EnquiryPage = lazy(() => import('./pages/EnquiryPage'));
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
@@ -25,7 +26,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/': 'KraveNet | Innovate. Develop. Transform.',
   '/about': 'About Us | KraveNet',
   '/services': 'Our Services | KraveNet',
-  '/portfolio': 'Portfolio & Sample Concepts | KraveNet',
+  '/support': 'Support & Maintenance | KraveNet',
   '/contact': 'Contact Us | KraveNet',
   '/enquiry': 'Project Enquiry | KraveNet',
   '/admin/login': 'Admin Login | KraveNet',
@@ -47,7 +48,8 @@ function AnimatedRoutes() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
-            <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/services/:serviceId" element={<ServiceQuotePage />} />
+            <Route path="/support" element={<SupportPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/enquiry" element={<EnquiryPage />} />
             <Route path="*" element={<NotFoundPage />} />

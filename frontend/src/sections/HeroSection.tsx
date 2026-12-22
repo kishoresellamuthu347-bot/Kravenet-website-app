@@ -79,7 +79,7 @@ export function HeroSection() {
             <img
               src="/images/kravenet-logo.jpg"
               alt="KraveNet Official Logo"
-              className="h-full w-full scale-110 object-cover"
+              className="h-full w-full object-contain"
             />
           </motion.div>
 
