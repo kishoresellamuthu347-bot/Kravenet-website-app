@@ -33,10 +33,20 @@ export default function ServicesPage() {
             subtitle="Choose any service below to inspect deliverables and technologies, or click Get a Quote to pre-fill your Project Enquiry."
           />
 
-          {/* 5 Service Cards */}
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* 5 Service Cards (3 on top row, 2 full-width-aligned on bottom row) */}
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
             {SERVICES.map((service, idx) => (
-              <ScrollReveal key={service.id} delay={idx * 0.06}>
+              <ScrollReveal
+                key={service.id}
+                delay={idx * 0.06}
+                className={
+                  idx < 3
+                    ? 'lg:col-span-2'
+                    : idx === 4
+                      ? 'md:col-span-2 lg:col-span-3'
+                      : 'lg:col-span-3'
+                }
+              >
                 <div id={service.id} className="h-full scroll-mt-24">
                   <ServiceCard
                     service={service}

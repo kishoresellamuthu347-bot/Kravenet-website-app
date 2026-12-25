@@ -106,9 +106,19 @@ export default function HomePage() {
             subtitle="Explore our five specialized IT & software development services designed to help you launch, automate, and scale."
           />
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
             {SERVICES.map((service, idx) => (
-              <ScrollReveal key={service.id} delay={idx * 0.06}>
+              <ScrollReveal
+                key={service.id}
+                delay={idx * 0.06}
+                className={
+                  idx < 3
+                    ? 'lg:col-span-2'
+                    : idx === 4
+                      ? 'md:col-span-2 lg:col-span-3'
+                      : 'lg:col-span-3'
+                }
+              >
                 <ServiceCard service={service} compact />
               </ScrollReveal>
             ))}

@@ -111,3 +111,10 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Hide underlying hero targets while CinematicIntro glides into their exact positions */
+html[data-intro-active='true'] [data-intro-logo],
+html[data-intro-active='true'] [data-intro-title],
+html[data-intro-active='true'] [data-intro-tagline] {
+  visibility: hidden !important;
+}

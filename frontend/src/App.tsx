@@ -1,5 +1,6 @@
 import { AnimatePresence, MotionConfig } from 'framer-motion';
-import { lazy, Suspense, useEffect } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import {
   BrowserRouter,
   Navigate,
@@ -7,6 +8,7 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom';
+import { CinematicIntro } from './components/CinematicIntro';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ProtectedAdminRoute } from './components/ProtectedAdminRoute';
 import { MainLayout } from './layouts/MainLayout';
@@ -71,10 +73,57 @@ function AnimatedRoutes() {
   );
 }
 
+function shouldShowIntroInitially(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('intro') === '1') return true;
+    if (window.location.pathname !== '/') return false;
+    return sessionStorage.getItem('kravenet_intro_seen') !== '1';
+  } catch {
+    return false;
+  }
+}
+
+interface IntroBoundaryProps {
+  onError: () => void;
+  children: ReactNode;
+}
+
+class IntroErrorBoundary extends Component<
+  IntroBoundaryProps,
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch() {
+    this.props.onError();
+  }
+
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
 export default function App() {
+  const [showIntro, setShowIntro] = useState<boolean>(shouldShowIntroInitially);
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
+        {showIntro && (
+          <IntroErrorBoundary onError={handleIntroComplete}>
+            <CinematicIntro onComplete={handleIntroComplete} />
+          </IntroErrorBoundary>
+        )}
         <AnimatedRoutes />
       </BrowserRouter>
     </MotionConfig>
