@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <defs>
+    <linearGradient id="krave-k-grad" x1="20" y1="110" x2="210" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#073EA2" />
+      <stop offset="55%" stop-color="#0586C7" />
+      <stop offset="100%" stop-color="#06B9E2" />
+    </linearGradient>
+    <linearGradient id="krave-n-grad" x1="200" y1="20" x2="380" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAFAFA" />
+      <stop offset="55%" stop-color="#DDDEE0" />
+      <stop offset="100%" stop-color="#C6C7C9" />
+    </linearGradient>
+  </defs>
+  <g id="letter-k">
+    <path
+      d="M46 20 L80 20 L80 200 L46 200 L22 176 L22 44 Z M80 96 L154 20 L204 20 L114 110 L80 110 Z M80 110 L116 110 L198 200 L146 200 L80 126 Z"
+      fill="url(#krave-k-grad)"
+    />
+  </g>
+  <g id="letter-n">
+    <path
+      d="M196 108 L226 78 L226 146 L196 116 Z M226 20 L262 20 L330 132 L330 200 L298 200 L226 84 Z M330 20 L354 20 L378 44 L378 176 L354 200 L330 200 Z"
+      fill="url(#krave-n-grad)"
+    />
+  </g>
+</svg>
