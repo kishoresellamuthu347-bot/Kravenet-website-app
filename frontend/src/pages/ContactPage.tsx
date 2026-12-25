@@ -84,14 +84,14 @@ export default function ContactPage() {
             {/* Distinct Direct Contact Cards (Mail, Call, WhatsApp, Availability) */}
             <ScrollReveal direction="up" className="min-w-0 space-y-4 lg:col-span-5">
               {/* 1. Official Gmail Card */}
-              <div className="glass-card min-w-0 rounded-2xl border border-violet-400/25 bg-gradient-to-br from-violet-600/15 via-black/60 to-black/80 p-4 sm:p-5 transition hover:-translate-y-0.5 hover:border-violet-400/50">
+              <div className="glass-card min-w-0 rounded-2xl border border-[rgba(148,163,184,0.18)] bg-gradient-to-br from-[#0B1628] via-[#0B1628]/95 to-[#050B18] p-4 sm:p-5 transition hover:-translate-y-0.5 hover:border-[#22D3EE]/50">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/20 text-violet-200">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#3B82F6]/20 text-[#F8FAFC]">
                       <Mail className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-violet-300">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#22D3EE]">
                         Official Gmail
                       </span>
                       <p className="mt-0.5 break-all font-display text-sm font-bold text-white sm:text-base">
@@ -103,7 +103,7 @@ export default function ContactPage() {
                     type="button"
                     onClick={() => handleCopy(COMPANY_INFO.email, 'email')}
                     aria-label="Copy email address"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/15 bg-black/50 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-200 hover:border-violet-400"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/85 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-200 hover:border-[#22D3EE]"
                   >
                     {copiedField === 'email' ? (
                       <>
@@ -120,7 +120,7 @@ export default function ContactPage() {
                 </div>
                 <a
                   href={COMPANY_INFO.mailtoLink}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600/90 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-500"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB]/90 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#3B82F6]"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   Compose Email Now
@@ -147,7 +147,7 @@ export default function ContactPage() {
                     type="button"
                     onClick={() => handleCopy(COMPANY_INFO.whatsappDisplay, 'phone')}
                     aria-label="Copy phone number"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/15 bg-black/50 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-200 hover:border-sky-400"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/85 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-200 hover:border-sky-400"
                   >
                     {copiedField === 'phone' ? (
                       <>
@@ -206,7 +206,7 @@ export default function ContactPage() {
               {/* 4. Location & Enquiry Redirect */}
               <div className="glass-card min-w-0 rounded-2xl p-4 sm:p-5">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-zinc-200">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[rgba(148,163,184,0.18)] bg-white/5 text-zinc-200">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -231,7 +231,7 @@ export default function ContactPage() {
             {/* Quick Contact Form */}
             <ScrollReveal direction="up" delay={0.08} className="min-w-0 lg:col-span-7">
               <div className="glass-card gradient-border-glow rounded-3xl p-5 sm:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(148,163,184,0.18)] pb-4">
                   <div>
                     <span className="font-mono text-[11px] uppercase tracking-widest text-sky-300">
                       Quick Message Composer
@@ -242,7 +242,7 @@ export default function ContactPage() {
                   </div>
                   <Link
                     to="/enquiry"
-                    className="rounded-xl border border-violet-400/30 bg-violet-500/10 px-3 py-1.5 text-xs font-semibold text-violet-200 hover:bg-violet-500/20"
+                    className="rounded-xl border border-[#3B82F6]/30 bg-[#0B1628] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#3B82F6]/20"
                   >
                     Full Quote Form →
                   </Link>
@@ -266,7 +266,7 @@ export default function ContactPage() {
                         <div className="mt-3 flex flex-wrap gap-2">
                           <a
                             href={preparedLinks.mailto}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-500"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#3B82F6]"
                           >
                             <Mail className="h-3.5 w-3.5" />
                             Send via Gmail / Email
@@ -297,7 +297,7 @@ export default function ContactPage() {
                         value={formData.name}
                         onChange={(e) => handleChange('name', e.target.value)}
                         placeholder="e.g. Kishore Kumar"
-                        className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                        className="w-full rounded-xl border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/90 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/20"
                       />
                       {errors.name && (
                         <p className="mt-1 text-xs text-rose-400">{errors.name}</p>
@@ -313,7 +313,7 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={(e) => handleChange('email', e.target.value)}
                         placeholder="you@gmail.com"
-                        className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                        className="w-full rounded-xl border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/90 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/20"
                       />
                       {errors.email && (
                         <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
@@ -331,7 +331,7 @@ export default function ContactPage() {
                         value={formData.phone}
                         onChange={(e) => handleChange('phone', e.target.value)}
                         placeholder="+91 9876543210"
-                        className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                        className="w-full rounded-xl border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/90 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/20"
                       />
                       {errors.phone && (
                         <p className="mt-1 text-xs text-rose-400">{errors.phone}</p>
@@ -347,7 +347,7 @@ export default function ContactPage() {
                         value={formData.subject}
                         onChange={(e) => handleChange('subject', e.target.value)}
                         placeholder="Website / App Consultation"
-                        className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                        className="w-full rounded-xl border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/90 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/20"
                       />
                       {errors.subject && (
                         <p className="mt-1 text-xs text-rose-400">{errors.subject}</p>
@@ -364,7 +364,7 @@ export default function ContactPage() {
                       value={formData.message}
                       onChange={(e) => handleChange('message', e.target.value)}
                       placeholder="Tell us briefly how KraveNet can help you..."
-                      className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                      className="w-full rounded-xl border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/90 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/20"
                     />
                     {errors.message && (
                       <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
@@ -375,7 +375,7 @@ export default function ContactPage() {
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.99 }}
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-white/20 shadow-lg shadow-violet-600/25 transition hover:brightness-110"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0E7490] px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-white/20 shadow-lg shadow-[#2563EB]/25 transition hover:brightness-110"
                   >
                     <Send className="h-4 w-4" />
                     Prepare & Send Message

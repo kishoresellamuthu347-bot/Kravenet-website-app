@@ -51,7 +51,7 @@ export function Navbar() {
         <BrandLogo />
 
         {/* Desktop Links */}
-        <div className="hidden items-center gap-1 rounded-full border border-white/15 bg-black/55 p-1 backdrop-blur-xl md:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/90 p-1 backdrop-blur-xl md:flex">
           {NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
@@ -69,7 +69,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="activeNavPill"
                       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 -z-10 rounded-full border border-white/20 bg-gradient-to-r from-violet-600/85 to-blue-600/85 shadow-md shadow-black/40"
+                      className="absolute inset-0 -z-10 rounded-full border border-white/20 bg-gradient-to-r from-[#2563EB] to-[#0E7490] shadow-md shadow-black/40"
                     />
                   )}
                   {item.label}
@@ -84,7 +84,7 @@ export function Navbar() {
           <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
             <Link
               to="/enquiry"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 shadow-lg shadow-violet-600/20 transition hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0E7490] px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 shadow-lg shadow-[#2563EB]/20 transition hover:brightness-110"
             >
               Start a Project
               <ArrowRight className="h-4 w-4" />
@@ -98,7 +98,7 @@ export function Navbar() {
           onClick={toggleMobileMenu}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-navy-900/80 text-slate-200 transition hover:border-violet-500/50 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-900/80 text-slate-200 transition hover:border-[#22D3EE]/50 md:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -112,7 +112,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24 }}
-            className="overflow-hidden border-b border-violet-500/20 bg-navy-950/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-b border-[rgba(148,163,184,0.18)] bg-navy-950/95 backdrop-blur-xl md:hidden"
           >
             <div className="space-y-1.5 px-4 pb-5 pt-2">
               {NAV_LINKS.map((item) => (
@@ -123,7 +123,7 @@ export function Navbar() {
                   className={({ isActive }) =>
                     `block rounded-xl px-4 py-2.5 text-sm font-medium transition ${
                       isActive
-                        ? 'bg-gradient-to-r from-violet-600/25 to-blue-600/25 text-white border border-violet-500/30'
+                        ? 'bg-gradient-to-r from-[#2563EB]/25 to-[#0E7490]/25 text-white border border-[#3B82F6]/35'
                         : 'text-slate-300 hover:bg-white/5 hover:text-white'
                     }`
                   }
@@ -133,7 +133,7 @@ export function Navbar() {
               ))}
               <Link
                 to="/enquiry"
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/20"
+                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0E7490] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/20"
               >
                 Start a Project Enquiry
                 <ArrowRight className="h-4 w-4" />
@@ -146,7 +146,7 @@ export function Navbar() {
       {/* Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
-        className="h-[2px] w-full origin-left bg-gradient-to-r from-white/80 via-violet-500 to-sky-400"
+        className="h-[2px] w-full origin-left bg-gradient-to-r from-[#3B82F6] via-[#22D3EE] to-[#0E7490]"
       />
     </header>
   );

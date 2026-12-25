@@ -83,9 +83,9 @@ export function Footer() {
             <div className="mt-4 space-y-3">
               <a
                 href={COMPANY_INFO.mailtoLink}
-                className="flex items-center gap-3 rounded-xl border border-white/10 bg-navy-900/70 p-3 text-sm text-slate-300 transition hover:border-violet-500/40 hover:text-white"
+                className="flex items-center gap-3 rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-900/70 p-3 text-sm text-slate-300 transition hover:border-[#22D3EE]/45 hover:text-white"
               >
-                <Mail className="h-4 w-4 shrink-0 text-violet-400" />
+                <Mail className="h-4 w-4 shrink-0 text-[#22D3EE]" />
                 <span className="truncate">{COMPANY_INFO.email}</span>
               </a>
 
@@ -93,7 +93,7 @@ export function Footer() {
                 href={COMPANY_INFO.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-xl border border-white/10 bg-navy-900/70 p-3 text-sm text-slate-300 transition hover:border-emerald-500/40 hover:text-white"
+                className="flex items-center gap-3 rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-900/70 p-3 text-sm text-slate-300 transition hover:border-emerald-500/40 hover:text-white"
               >
                 <MessageCircle className="h-4 w-4 shrink-0 text-emerald-400" />
                 <span>WhatsApp: {COMPANY_INFO.whatsappDisplay}</span>

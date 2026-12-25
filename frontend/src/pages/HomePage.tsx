@@ -82,11 +82,11 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="mt-6 grid shrink-0 grid-cols-2 gap-4 lg:mt-0">
-                <div className="rounded-2xl border border-white/10 bg-navy-950/70 px-5 py-4 text-center">
+                <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-navy-950/70 px-5 py-4 text-center">
                   <p className="font-display text-2xl font-bold gradient-text">5</p>
                   <p className="mt-1 text-xs text-slate-400">Core Services</p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-navy-950/70 px-5 py-4 text-center">
+                <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-navy-950/70 px-5 py-4 text-center">
                   <p className="font-display text-2xl font-bold gradient-text">100%</p>
                   <p className="mt-1 text-xs text-slate-400">Custom Built</p>
                 </div>
@@ -141,7 +141,7 @@ export default function HomePage() {
               <ScrollReveal key={item.title} delay={idx * 0.07}>
                 <div className="glass-card h-full rounded-2xl p-6 sm:p-7">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600/30 to-blue-600/30 text-cyan-300 border border-violet-500/30">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB]/25 to-[#0E7490]/25 text-cyan-300 border border-[#3B82F6]/35">
                       <Check className="h-5 w-5" />
                     </div>
                     <div>
@@ -288,7 +288,7 @@ export default function HomePage() {
                       <span className="font-mono text-xs font-semibold text-sky-300">
                         {item.badge}
                       </span>
-                      <ShieldCheck className="h-5 w-5 text-violet-400" />
+                      <ShieldCheck className="h-5 w-5 text-[#22D3EE]" />
                     </div>
                     <h3 className="mt-4 font-display text-lg font-bold text-white">
                       {item.title}
@@ -297,7 +297,7 @@ export default function HomePage() {
                       {item.description}
                     </p>
                   </div>
-                  <div className="mt-6 border-t border-white/10 pt-4">
+                  <div className="mt-6 border-t border-[rgba(148,163,184,0.18)] pt-4">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-300">
                       <Check className="h-3.5 w-3.5" />
                       {item.highlight}

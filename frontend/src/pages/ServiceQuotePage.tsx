@@ -37,7 +37,7 @@ export default function ServiceQuotePage() {
             </p>
             <Link
               to="/services"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0E7490] px-5 py-2.5 text-sm font-semibold text-white"
             >
               <ArrowLeft className="h-4 w-4" />
               View All Services
@@ -55,7 +55,7 @@ export default function ServiceQuotePage() {
           {/* Back Breadcrumb */}
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-black/50 px-3.5 py-2 text-xs font-semibold text-zinc-300 backdrop-blur-md transition hover:border-white/30 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/85 px-3.5 py-2 text-xs font-semibold text-zinc-300 backdrop-blur-md transition hover:border-white/30 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to All Services
@@ -81,7 +81,7 @@ export default function ServiceQuotePage() {
                 </p>
 
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-white/10 bg-black/50 p-4">
+                  <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/85 p-4">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                       Ideal For
                     </p>
@@ -90,7 +90,7 @@ export default function ServiceQuotePage() {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-white/10 bg-black/50 p-4">
+                  <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/85 p-4">
                     <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                       <Clock className="h-3.5 w-3.5 text-sky-400" />
                       Typical Build Timeline
@@ -103,7 +103,7 @@ export default function ServiceQuotePage() {
               </div>
 
               <div className="lg:col-span-5">
-                <div className="relative h-60 overflow-hidden rounded-2xl border border-white/15 bg-navy-950 sm:h-72">
+                <div className="relative h-60 overflow-hidden rounded-2xl border border-[rgba(148,163,184,0.18)] bg-navy-950 sm:h-72">
                   <img
                     src={service.image}
                     alt={service.imageAlt}
@@ -161,7 +161,7 @@ export default function ServiceQuotePage() {
                   <div className="glass-card h-full rounded-2xl p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/15 text-violet-200">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#3B82F6]/15 text-[#F8FAFC]">
                           <Wrench className="h-5 w-5" />
                         </div>
                         <div>
@@ -197,7 +197,7 @@ export default function ServiceQuotePage() {
                 {service.features.map((feature) => (
                   <div
                     key={feature}
-                    className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-black/50 px-4 py-3 text-sm font-medium text-zinc-200"
+                    className="flex items-center gap-2.5 rounded-xl border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/85 px-4 py-3 text-sm font-medium text-zinc-200"
                   >
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
                     <span>{feature}</span>
@@ -224,7 +224,7 @@ export default function ServiceQuotePage() {
                 <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                   <Link
                     to={`/enquiry?service=${encodeURIComponent(service.enquiryValue)}`}
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-white/20 shadow-xl shadow-violet-600/20"
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0E7490] px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-white/20 shadow-xl shadow-[#2563EB]/20"
                   >
                     Proceed to Project Enquiry
                     <ArrowRight className="h-4 w-4" />
@@ -251,7 +251,7 @@ export default function ServiceQuotePage() {
 
                 <a
                   href={COMPANY_INFO.mailtoLink}
-                  className="inline-flex items-center gap-2 rounded-xl border border-violet-400/35 bg-violet-500/10 px-5 py-3.5 text-sm font-semibold text-violet-200 transition hover:bg-violet-500/20"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#3B82F6]/35 bg-[#0B1628] px-5 py-3.5 text-sm font-semibold text-[#F8FAFC] transition hover:bg-[#3B82F6]/20"
                 >
                   <Mail className="h-4 w-4" />
                   Gmail

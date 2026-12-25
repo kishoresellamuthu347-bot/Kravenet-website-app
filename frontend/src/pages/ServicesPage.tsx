@@ -64,7 +64,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="glass-card gradient-border-glow rounded-3xl p-6 sm:p-10">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(148,163,184,0.18)] pb-6">
                 <div>
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-cyan-300">
                     <Layers className="h-3.5 w-3.5" />
@@ -86,8 +86,8 @@ export default function ServicesPage() {
                         onClick={() => setSelectedService(item)}
                         className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                           active
-                            ? 'bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow-lg shadow-violet-600/20'
-                            : 'border border-white/10 bg-navy-950/70 text-slate-300 hover:border-violet-400/50 hover:text-white'
+                            ? 'bg-gradient-to-r from-[#2563EB] to-[#0E7490] text-white shadow-lg shadow-[#2563EB]/20'
+                            : 'border border-[rgba(148,163,184,0.18)] bg-navy-950/70 text-slate-300 hover:border-[#22D3EE]/50 hover:text-white'
                         }`}
                       >
                         {item.title}
@@ -107,7 +107,7 @@ export default function ServicesPage() {
                   className="mt-8 grid gap-8 lg:grid-cols-12"
                 >
                   <div className="space-y-5 lg:col-span-7">
-                    <div className="relative h-56 overflow-hidden rounded-2xl border border-white/15 bg-navy-950 sm:h-64">
+                    <div className="relative h-56 overflow-hidden rounded-2xl border border-[rgba(148,163,184,0.18)] bg-navy-950 sm:h-64">
                       <img
                         src={selectedService.image}
                         alt={selectedService.imageAlt}
@@ -131,7 +131,7 @@ export default function ServicesPage() {
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-white/10 bg-black/45 p-4">
+                    <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-[#0B1628]/80 p-4">
                       <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
                         Ideal For
                       </p>
@@ -142,7 +142,7 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="space-y-6 lg:col-span-5">
-                    <div className="rounded-2xl border border-white/10 bg-navy-950/70 p-5">
+                    <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-navy-950/70 p-5">
                       <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-white">
                         Included Capabilities
                       </h4>
@@ -159,7 +159,7 @@ export default function ServicesPage() {
                       </ul>
                     </div>
 
-                    <div className="rounded-2xl border border-white/10 bg-navy-950/70 p-5">
+                    <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-navy-950/70 p-5">
                       <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-white">
                         Core Technologies
                       </h4>
@@ -167,7 +167,7 @@ export default function ServicesPage() {
                         {selectedService.technologies.map((tech) => (
                           <span
                             key={tech}
-                            className="inline-flex items-center gap-1 rounded-lg border border-violet-500/25 bg-violet-500/10 px-2.5 py-1 font-mono text-xs text-violet-200"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[rgba(148,163,184,0.18)] bg-[#0B1628] px-2.5 py-1 font-mono text-xs text-[#F8FAFC]"
                           >
                             <Sparkles className="h-3 w-3 text-cyan-300" />
                             {tech}
@@ -178,7 +178,7 @@ export default function ServicesPage() {
 
                     <Link
                       to={`/services/${selectedService.id}`}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 px-5 py-3.5 text-sm font-semibold text-white shadow-xl shadow-violet-600/25 transition hover:brightness-110"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0E7490] px-5 py-3.5 text-sm font-semibold text-white shadow-xl shadow-[#2563EB]/25 transition hover:brightness-110"
                     >
                       View Solution & Quote Details
                       <ArrowUpRight className="h-4 w-4" />

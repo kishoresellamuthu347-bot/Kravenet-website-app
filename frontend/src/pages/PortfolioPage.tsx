@@ -64,8 +64,8 @@ export default function PortfolioPage() {
                   onClick={() => setActiveCategory(category)}
                   className={`rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm ${
                     isActive
-                      ? 'bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow-lg shadow-violet-600/25'
-                      : 'border border-white/10 bg-navy-900/70 text-slate-300 hover:border-violet-400/40 hover:text-white'
+                      ? 'bg-gradient-to-r from-[#2563EB] to-[#0E7490] text-white shadow-lg shadow-[#2563EB]/25'
+                      : 'border border-[rgba(148,163,184,0.18)] bg-navy-900/70 text-slate-300 hover:border-[#22D3EE]/40 hover:text-white'
                   }`}
                 >
                   {category}
@@ -94,7 +94,7 @@ export default function PortfolioPage() {
                       <ProjectMockupPreview project={project} />
 
                       <div className="mt-5 flex items-center justify-between gap-2">
-                        <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-xs font-medium text-violet-300">
+                        <span className="rounded-full border border-[#3B82F6]/35 bg-[#0B1628] px-2.5 py-0.5 text-xs font-medium text-[#22D3EE]">
                           {project.category}
                         </span>
                         <span className="font-mono text-[11px] text-amber-300">

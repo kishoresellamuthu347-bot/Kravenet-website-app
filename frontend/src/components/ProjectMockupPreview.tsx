@@ -11,7 +11,7 @@ interface ProjectMockupPreviewProps {
 export function ProjectMockupPreview({ project }: ProjectMockupPreviewProps) {
   return (
     <div
-      className={`group relative h-52 w-full overflow-hidden rounded-xl border border-white/15 bg-gradient-to-br ${project.accentColor}`}
+      className={`group relative h-52 w-full overflow-hidden rounded-xl border border-[rgba(148,163,184,0.18)] bg-gradient-to-br ${project.accentColor}`}
     >
       <img
         src={project.image}
@@ -24,7 +24,7 @@ export function ProjectMockupPreview({ project }: ProjectMockupPreviewProps) {
       <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-navy-950/55" />
 
       {/* Top browser/device bar */}
-      <div className="absolute left-3 right-3 top-3 flex items-center justify-between rounded-lg border border-white/15 bg-black/70 px-3 py-1.5 backdrop-blur-md">
+      <div className="absolute left-3 right-3 top-3 flex items-center justify-between rounded-lg border border-[rgba(148,163,184,0.18)] bg-black/70 px-3 py-1.5 backdrop-blur-md">
         <div className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-rose-400/85" />
           <span className="h-2 w-2 rounded-full bg-amber-400/85" />

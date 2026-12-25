@@ -41,7 +41,7 @@ import type {
 
 const STATUS_BADGE_STYLES: Record<EnquiryStatus, string> = {
     New: 'border-cyan-400/40 bg-cyan-500/15 text-cyan-200',
-    Contacted: 'border-violet-400/40 bg-violet-500/15 text-violet-200',
+    Contacted: 'border-[#22D3EE]/40 bg-[#3B82F6]/15 text-[#F8FAFC]',
     'In Progress': 'border-amber-400/40 bg-amber-500/15 text-amber-200',
     Completed: 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200',
     Rejected: 'border-rose-400/40 bg-rose-500/15 text-rose-200',
@@ -195,7 +195,7 @@ export default function AdminDashboardPage() {
             label: 'Total Enquiries',
             value: stats.total,
             icon: FolderKanban,
-            accent: 'from-violet-500/20 to-blue-500/20 text-violet-300',
+            accent: 'from-[#2563EB]/20 to-blue-500/20 text-[#22D3EE]',
         },
         {
             label: 'New Enquiries',
@@ -227,7 +227,7 @@ export default function AdminDashboardPage() {
                     <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
                         <div className="flex items-center gap-3">
                             <BrandLogo />
-                            <span className="rounded-full border border-violet-500/35 bg-violet-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-violet-200">
+                            <span className="rounded-full border border-[#3B82F6]/35 bg-[#3B82F6]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#F8FAFC]">
                                 ADMIN
                             </span>
                         </div>
@@ -238,7 +238,7 @@ export default function AdminDashboardPage() {
                             </span>
                             <Link
                                 to="/"
-                                className="rounded-xl border border-white/10 bg-navy-900/70 px-3 py-2 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 hover:text-white"
+                                className="rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-900/70 px-3 py-2 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 hover:text-white"
                             >
                                 Public Site
                             </Link>
@@ -270,7 +270,7 @@ export default function AdminDashboardPage() {
                             type="button"
                             onClick={() => void loadEnquiries()}
                             disabled={isLoading}
-                            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-navy-900/80 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-violet-400/50 hover:text-white disabled:opacity-50"
+                            className="inline-flex items-center gap-2 rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-900/80 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#22D3EE]/50 hover:text-white disabled:opacity-50"
                         >
                             <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
                             Refresh Data
@@ -325,7 +325,7 @@ export default function AdminDashboardPage() {
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
                                     placeholder="Search name, company, email, project..."
-                                    className="w-full rounded-xl border border-white/10 bg-navy-950/85 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                                    className="w-full rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-950/85 py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none"
                                 />
                             </div>
 
@@ -335,7 +335,7 @@ export default function AdminDashboardPage() {
                                     setServiceFilter(e.target.value as ServiceOption | '')
                                 }
                                 aria-label="Filter by Service"
-                                className="rounded-xl border border-white/10 bg-navy-950/85 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none md:col-span-3"
+                                className="rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-950/85 px-3 py-2.5 text-sm text-white focus:border-[#22D3EE] focus:outline-none md:col-span-3"
                             >
                                 <option value="">All Services</option>
                                 {SERVICE_OPTIONS.map((service) => (
@@ -351,7 +351,7 @@ export default function AdminDashboardPage() {
                                     setClientFilter(e.target.value as ClientType | '')
                                 }
                                 aria-label="Filter by Client Type"
-                                className="rounded-xl border border-white/10 bg-navy-950/85 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none md:col-span-2"
+                                className="rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-950/85 px-3 py-2.5 text-sm text-white focus:border-[#22D3EE] focus:outline-none md:col-span-2"
                             >
                                 <option value="">All Clients</option>
                                 {CLIENT_TYPE_OPTIONS.map((client) => (
@@ -367,7 +367,7 @@ export default function AdminDashboardPage() {
                                     setStatusFilter(e.target.value as EnquiryStatus | '')
                                 }
                                 aria-label="Filter by Status"
-                                className="rounded-xl border border-white/10 bg-navy-950/85 px-3 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none md:col-span-2"
+                                className="rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-950/85 px-3 py-2.5 text-sm text-white focus:border-[#22D3EE] focus:outline-none md:col-span-2"
                             >
                                 <option value="">All Statuses</option>
                                 {ENQUIRY_STATUS_OPTIONS.map((st) => (
@@ -380,7 +380,7 @@ export default function AdminDashboardPage() {
                             <button
                                 type="button"
                                 onClick={resetFilters}
-                                className="rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white md:col-span-1"
+                                className="rounded-xl border border-[rgba(148,163,184,0.18)] bg-white/5 px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/10 hover:text-white md:col-span-1"
                             >
                                 Clear
                             </button>
@@ -406,7 +406,7 @@ export default function AdminDashboardPage() {
                         ) : (
                             <div className="overflow-x-auto">
                                 <table className="w-full min-w-[820px] text-left text-sm">
-                                    <thead className="border-b border-white/10 bg-navy-950/60 text-xs uppercase tracking-wider text-slate-400">
+                                    <thead className="border-b border-[rgba(148,163,184,0.18)] bg-navy-950/60 text-xs uppercase tracking-wider text-slate-400">
                                         <tr>
                                             <th className="px-5 py-4">Client</th>
                                             <th className="px-5 py-4">Project & Service</th>
@@ -435,7 +435,7 @@ export default function AdminDashboardPage() {
                                                     <p className="font-medium text-slate-100">
                                                         {item.project_name}
                                                     </p>
-                                                    <span className="mt-1 inline-block rounded-md border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 text-[11px] text-violet-200">
+                                                    <span className="mt-1 inline-block rounded-md border border-[rgba(148,163,184,0.18)] bg-[#0B1628] px-2 py-0.5 text-[11px] text-[#F8FAFC]">
                                                         {item.service_type}
                                                     </span>
                                                 </td>
@@ -517,7 +517,7 @@ export default function AdminDashboardPage() {
                                 exit={{ scale: 0.95, opacity: 0 }}
                                 className="glass-card gradient-border-glow max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8"
                             >
-                                <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+                                <div className="flex items-start justify-between gap-4 border-b border-[rgba(148,163,184,0.18)] pb-4">
                                     <div>
                                         <span className="font-mono text-xs text-cyan-300">
                                             ID: {selectedEnquiry.id}
@@ -536,7 +536,7 @@ export default function AdminDashboardPage() {
                                 </div>
 
                                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                                    <div className="rounded-2xl border border-white/10 bg-navy-950/70 p-4">
+                                    <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-navy-950/70 p-4">
                                         <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                                             Client Details
                                         </p>
@@ -552,7 +552,7 @@ export default function AdminDashboardPage() {
                                                 href={`mailto:${selectedEnquiry.email}`}
                                                 className="flex items-center gap-2 hover:text-cyan-300"
                                             >
-                                                <Mail className="h-3.5 w-3.5 text-violet-400" />
+                                                <Mail className="h-3.5 w-3.5 text-[#22D3EE]" />
                                                 {selectedEnquiry.email}
                                             </a>
                                             <a
@@ -576,7 +576,7 @@ export default function AdminDashboardPage() {
                                         </div>
                                     </div>
 
-                                    <div className="rounded-2xl border border-white/10 bg-navy-950/70 p-4">
+                                    <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-navy-950/70 p-4">
                                         <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                                             Project Summary
                                         </p>
@@ -602,7 +602,7 @@ export default function AdminDashboardPage() {
                                 </div>
 
                                 <div className="mt-4 space-y-4">
-                                    <div className="rounded-2xl border border-white/10 bg-navy-950/70 p-4">
+                                    <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-navy-950/70 p-4">
                                         <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                                             Project Description
                                         </p>
@@ -611,7 +611,7 @@ export default function AdminDashboardPage() {
                                         </p>
                                     </div>
 
-                                    <div className="rounded-2xl border border-white/10 bg-navy-950/70 p-4">
+                                    <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-navy-950/70 p-4">
                                         <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                                             Project Requirements
                                         </p>
@@ -621,7 +621,7 @@ export default function AdminDashboardPage() {
                                     </div>
 
                                     {selectedEnquiry.additional_information && (
-                                        <div className="rounded-2xl border border-white/10 bg-navy-950/70 p-4">
+                                        <div className="rounded-2xl border border-[rgba(148,163,184,0.18)] bg-navy-950/70 p-4">
                                             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                                                 Additional Information
                                             </p>
@@ -665,7 +665,7 @@ export default function AdminDashboardPage() {
                                         type="button"
                                         disabled={isDeleting}
                                         onClick={() => setDeleteTarget(null)}
-                                        className="rounded-xl border border-white/10 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10"
+                                        className="rounded-xl border border-[rgba(148,163,184,0.18)] px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10"
                                     >
                                         Cancel
                                     </button>

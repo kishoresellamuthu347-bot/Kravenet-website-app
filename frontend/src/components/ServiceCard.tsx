@@ -41,7 +41,7 @@ export function ServiceCard({
     <TiltCard className="group flex h-full flex-col justify-between overflow-hidden p-5 sm:p-6">
       <div>
         {/* Service Showcase Image Header */}
-        <div className="relative h-44 w-full overflow-hidden rounded-xl border border-white/10 bg-navy-950">
+        <div className="relative h-44 w-full overflow-hidden rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-950">
           <img
             src={service.image}
             alt={service.imageAlt}
@@ -86,7 +86,7 @@ export function ServiceCard({
       </div>
 
       <div
-        className={`mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-4 ${
+        className={`mt-6 flex flex-wrap items-center gap-3 border-t border-[rgba(148,163,184,0.18)] pt-4 ${
           onSelectDetails ? 'justify-between' : 'justify-end'
         }`}
       >
@@ -103,7 +103,7 @@ export function ServiceCard({
         <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
           <Link
             to={`/services/${service.id}`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-blue-600 px-3.5 py-2 text-xs font-semibold text-white ring-1 ring-white/15 shadow-md shadow-violet-600/20 transition hover:brightness-110"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#2563EB] to-[#0E7490] px-3.5 py-2 text-xs font-semibold text-white ring-1 ring-white/15 shadow-md shadow-[#2563EB]/20 transition hover:brightness-110"
           >
             {compact ? 'Get Quote' : 'Get a Quote'}
             <ArrowUpRight className="h-3.5 w-3.5" />

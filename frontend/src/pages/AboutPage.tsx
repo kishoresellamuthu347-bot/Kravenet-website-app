@@ -44,7 +44,7 @@ export default function AboutPage() {
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             <ScrollReveal direction="up" className="min-w-0">
               <div className="glass-card gradient-border-glow h-full rounded-3xl p-7 sm:p-9">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#3B82F6]/20 text-[#22D3EE]">
                   <Compass className="h-6 w-6" />
                 </div>
                 <h2 className="mt-5 font-display text-2xl font-bold text-white">
@@ -93,7 +93,7 @@ export default function AboutPage() {
               return (
                 <ScrollReveal key={goal.title} delay={idx * 0.08}>
                   <div className="glass-card h-full rounded-2xl p-6 sm:p-7">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600/30 to-blue-600/30 text-cyan-300 border border-white/10">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB]/25 to-[#0E7490]/25 text-cyan-300 border border-[rgba(148,163,184,0.18)]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="mt-5 font-display text-lg font-bold text-white">

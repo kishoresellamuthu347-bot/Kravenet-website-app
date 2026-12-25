@@ -77,7 +77,7 @@ export default function AdminLoginPage() {
 
                     <div className="glass-card gradient-border-glow rounded-3xl p-7 sm:p-9">
                         <div className="flex items-center gap-3">
-                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#3B82F6]/20 text-[#22D3EE]">
                                 <Lock className="h-5 w-5" />
                             </div>
                             <div>
@@ -123,7 +123,7 @@ export default function AdminLoginPage() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="admin@kravenet.com"
-                                    className="w-full rounded-xl border border-white/10 bg-navy-950/85 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                                    className="w-full rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-950/85 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none"
                                 />
                             </div>
 
@@ -143,7 +143,7 @@ export default function AdminLoginPage() {
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         placeholder="Enter admin password"
-                                        className="w-full rounded-xl border border-white/10 bg-navy-950/85 px-4 py-3 pr-11 text-sm text-white placeholder:text-slate-500 focus:border-violet-500 focus:outline-none"
+                                        className="w-full rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-950/85 px-4 py-3 pr-11 text-sm text-white placeholder:text-slate-500 focus:border-[#22D3EE] focus:outline-none"
                                     />
                                     <button
                                         type="button"
@@ -165,7 +165,7 @@ export default function AdminLoginPage() {
                                 whileTap={isLoading ? undefined : { scale: 0.99 }}
                                 type="submit"
                                 disabled={isLoading}
-                                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 px-5 py-3.5 text-sm font-semibold text-white shadow-xl shadow-violet-600/25 transition hover:brightness-110 disabled:opacity-60"
+                                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0E7490] px-5 py-3.5 text-sm font-semibold text-white shadow-xl shadow-[#2563EB]/25 transition hover:brightness-110 disabled:opacity-60"
                             >
                                 {isLoading ? (
                                     <>

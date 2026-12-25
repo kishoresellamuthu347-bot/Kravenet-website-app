@@ -76,7 +76,7 @@ const BACKEND_FIELD_MAP: Record<string, keyof ProjectEnquiryFormData> = {
 };
 
 const INPUT_CLASS =
-  'w-full rounded-xl border border-white/10 bg-navy-950/85 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20';
+  'w-full rounded-xl border border-[rgba(148,163,184,0.18)] bg-navy-950/85 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition focus:border-[#22D3EE] focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/20';
 
 export default function EnquiryPage() {
   const [searchParams] = useSearchParams();
@@ -197,8 +197,8 @@ export default function EnquiryPage() {
           <ScrollReveal className="mt-10">
             {/* Step Progress & Direct Assistance Strip */}
             <div className="mb-6 grid gap-3 sm:grid-cols-2">
-              <div className="glass-card flex items-center gap-3 rounded-2xl border border-violet-400/25 px-4 py-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/20 font-mono text-xs font-bold text-violet-200">
+              <div className="glass-card flex items-center gap-3 rounded-2xl border border-[rgba(148,163,184,0.18)] px-4 py-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#3B82F6]/20 font-mono text-xs font-bold text-[#F8FAFC]">
                   01
                 </span>
                 <div>
@@ -292,8 +292,8 @@ export default function EnquiryPage() {
 
                 {/* SECTION 1: CLIENT INFORMATION */}
                 <div>
-                  <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300">
+                  <div className="flex items-center gap-3 border-b border-[rgba(148,163,184,0.18)] pb-4">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3B82F6]/20 text-[#22D3EE]">
                       <User className="h-5 w-5" />
                     </div>
                     <div>
@@ -428,7 +428,7 @@ export default function EnquiryPage() {
                             type="checkbox"
                             checked={sameAsPhone}
                             onChange={(e) => handleSameAsPhoneToggle(e.target.checked)}
-                            className="h-3.5 w-3.5 rounded border-slate-600 bg-navy-950 text-violet-500 focus:ring-0"
+                            className="h-3.5 w-3.5 rounded border-slate-600 bg-navy-950 text-[#22D3EE] focus:ring-0"
                           />
                           Same as phone
                         </label>
@@ -453,7 +453,7 @@ export default function EnquiryPage() {
 
                 {/* SECTION 2: PROJECT INFORMATION */}
                 <div>
-                  <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-3 border-b border-[rgba(148,163,184,0.18)] pb-4">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 text-cyan-300">
                       <Briefcase className="h-5 w-5" />
                     </div>
@@ -646,7 +646,7 @@ export default function EnquiryPage() {
                 </div>
 
                 {/* Submit Bar */}
-                <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
+                <div className="flex flex-col items-start justify-between gap-4 border-t border-[rgba(148,163,184,0.18)] pt-6 sm:flex-row sm:items-center">
                   <div className="flex items-center gap-2 text-xs text-slate-400">
                     <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
                     <span>
@@ -659,7 +659,7 @@ export default function EnquiryPage() {
                     whileTap={isSubmitting ? undefined : { scale: 0.98 }}
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-violet-600/25 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0E7490] px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-[#2563EB]/25 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                   >
                     {isSubmitting ? (
                       <>
@@ -717,13 +717,13 @@ export default function EnquiryPage() {
 
               <a
                 href={COMPANY_INFO.mailtoLink}
-                className="glass-card flex items-center gap-3 rounded-2xl border border-violet-400/20 p-4 transition hover:border-violet-400/50"
+                className="glass-card flex items-center gap-3 rounded-2xl border border-[rgba(148,163,184,0.18)] p-4 transition hover:border-[#22D3EE]/50"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-500/20 text-violet-300">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#3B82F6]/20 text-[#22D3EE]">
                   <Mail className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-violet-300">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#22D3EE]">
                     Email Directly
                   </p>
                   <p className="truncate text-xs font-bold text-white">
