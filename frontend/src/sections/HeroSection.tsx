@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { KraveNetMark } from '../components/KraveNetMark';
 import { COMPANY_INFO } from '../data/kravenetData';
 
 const HERO_PILLS = [
@@ -75,13 +76,9 @@ export function HeroSection() {
             initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="mx-auto mt-6 flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-white/20 bg-[#050d21] shadow-2xl shadow-blue-500/20 sm:h-28 sm:w-28"
+            className="mx-auto mt-6 flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-white/20 bg-[#040C1F] p-3 shadow-2xl shadow-blue-500/20 sm:h-28 sm:w-28"
           >
-            <img
-              src="/images/kravenet-logo.jpg"
-              alt="KraveNet Official Logo"
-              className="h-full w-full object-contain"
-            />
+            <KraveNetMark className="h-full w-full" />
           </motion.div>
 
           {/* Giant Company Name in Syne Display Font */}

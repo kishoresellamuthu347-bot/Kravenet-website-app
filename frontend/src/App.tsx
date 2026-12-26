@@ -124,7 +124,9 @@ export default function App() {
             <CinematicIntro onComplete={handleIntroComplete} />
           </IntroErrorBoundary>
         )}
-        <AnimatedRoutes />
+        <div data-app-shell>
+          <AnimatedRoutes />
+        </div>
       </BrowserRouter>
     </MotionConfig>
   );

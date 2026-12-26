@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { KraveNetMark } from './KraveNetMark';
 
 interface BrandLogoProps {
   showTagline?: boolean;
@@ -11,13 +12,9 @@ export function BrandLogo({ showTagline = false }: BrandLogoProps) {
       <motion.div
         whileHover={{ scale: 1.06, rotate: 1.5 }}
         whileTap={{ scale: 0.96 }}
-        className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-[#050d21] p-[1px] shadow-lg shadow-blue-500/20"
+        className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-[#040C1F] p-1.5 shadow-lg shadow-blue-500/20"
       >
-        <img
-          src="/images/kravenet-logo.jpg"
-          alt="KraveNet Logo"
-          className="h-full w-full rounded-[10px] object-contain"
-        />
+        <KraveNetMark className="h-full w-full" />
       </motion.div>
 
       <div className="flex flex-col">
