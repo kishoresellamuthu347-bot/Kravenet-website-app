@@ -1,6 +1,5 @@
 import { AnimatePresence, MotionConfig } from 'framer-motion';
-import { Component, lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import {
   BrowserRouter,
   Navigate,
@@ -8,9 +7,9 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom';
-import { CinematicIntro } from './components/CinematicIntro';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ProtectedAdminRoute } from './components/ProtectedAdminRoute';
+import { playIntro } from './kravenet-intro.js';
 import { MainLayout } from './layouts/MainLayout';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -73,60 +72,57 @@ function AnimatedRoutes() {
   );
 }
 
-function shouldShowIntroInitially(): boolean {
-  if (typeof window === 'undefined') return false;
+function shouldStartIntro(): { start: boolean; once: boolean } {
+  if (typeof window === 'undefined') return { start: false, once: true };
   try {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('intro') === '1') return true;
-    if (window.location.pathname !== '/') return false;
-    return sessionStorage.getItem('kravenet_intro_seen') !== '1';
+    if (params.get('intro') === '1') {
+      return { start: true, once: false };
+    }
+    if (window.location.pathname !== '/') {
+      return { start: false, once: true };
+    }
+    return {
+      start: sessionStorage.getItem('kn-intro') !== '1',
+      once: true,
+    };
   } catch {
-    return false;
+    return { start: false, once: true };
   }
 }
 
-interface IntroBoundaryProps {
-  onError: () => void;
-  children: ReactNode;
-}
-
-class IntroErrorBoundary extends Component<
-  IntroBoundaryProps,
-  { hasError: boolean }
-> {
-  state = { hasError: false };
-
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-
-  componentDidCatch() {
-    this.props.onError();
-  }
-
-  render() {
-    if (this.state.hasError) return null;
-    return this.props.children;
-  }
+if (typeof document !== 'undefined' && shouldStartIntro().start) {
+  document.documentElement.dataset.introPlaying = 'true';
 }
 
 export default function App() {
-  const [showIntro, setShowIntro] = useState<boolean>(shouldShowIntroInitially);
-  const handleIntroComplete = useCallback(() => {
-    setShowIntro(false);
+  const introStartedRef = useRef(false);
+
+  useLayoutEffect(() => {
+    if (introStartedRef.current) return;
+    const { start, once } = shouldStartIntro();
+    if (!start) return;
+    introStartedRef.current = true;
+
+    const finishIntroDone = () => {
+      delete document.documentElement.dataset.introPlaying;
+      window.dispatchEvent(new Event('kravenet-intro-done'));
+    };
+
+    try {
+      playIntro({
+        once,
+        onDone: finishIntroDone,
+      });
+    } catch {
+      finishIntroDone();
+    }
   }, []);
 
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        {showIntro && (
-          <IntroErrorBoundary onError={handleIntroComplete}>
-            <CinematicIntro onComplete={handleIntroComplete} />
-          </IntroErrorBoundary>
-        )}
-        <div data-app-shell>
-          <AnimatedRoutes />
-        </div>
+        <AnimatedRoutes />
       </BrowserRouter>
     </MotionConfig>
   );

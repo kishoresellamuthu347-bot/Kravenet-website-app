@@ -5,7 +5,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useSectionTheme } from '../hooks/useSectionTheme';
@@ -240,6 +240,32 @@ export function AnimatedBackground() {
   const { pathname } = useLocation();
   const { activeThemeKey } = useSectionTheme();
   const theme = getTheme(pathname, activeThemeKey);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [introPaused, setIntroPaused] = useState(
+    () =>
+      typeof document !== 'undefined' &&
+      document.documentElement.dataset.introPlaying === 'true',
+  );
+
+  useEffect(() => {
+    const handleIntroDone = () => {
+      setIntroPaused(false);
+    };
+    window.addEventListener('kravenet-intro-done', handleIntroDone);
+    return () => window.removeEventListener('kravenet-intro-done', handleIntroDone);
+  }, []);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || prefersReduced) return;
+    if (introPaused) {
+      vid.pause();
+    } else {
+      void vid.play().catch(() => undefined);
+    }
+  }, [introPaused, prefersReduced]);
+
+  const pauseMotion = prefersReduced || introPaused;
 
   return (
     <div
@@ -249,7 +275,8 @@ export function AnimatedBackground() {
       {/* Crisp Monochrome Geometric Plexus Video Layer */}
       {!prefersReduced && (
         <video
-          autoPlay
+          ref={videoRef}
+          autoPlay={!introPaused}
           loop
           muted
           playsInline
@@ -278,7 +305,7 @@ export function AnimatedBackground() {
       {/* Top-left dynamic ambient aura */}
       <motion.div
         animate={
-          prefersReduced
+          pauseMotion
             ? { backgroundColor: theme.orbPrimary }
             : {
                 backgroundColor: theme.orbPrimary,
@@ -297,7 +324,7 @@ export function AnimatedBackground() {
       {/* Bottom-right dynamic ambient aura */}
       <motion.div
         animate={
-          prefersReduced
+          pauseMotion
             ? { backgroundColor: theme.orbSecondary }
             : {
                 backgroundColor: theme.orbSecondary,
