@@ -77,11 +77,11 @@ export function MainLayout() {
 
   return (
     <SectionThemeProvider>
-      <div className="relative flex min-h-screen flex-col overflow-x-hidden text-slate-100">
+      <div className="relative flex min-h-screen flex-col overflow-x-clip text-slate-100">
         <AnimatedBackground />
         <CursorSpotlight />
         <Navbar />
-        <main className="flex-1">
+        <main className="flex-1 pt-[72px]">
           <Outlet />
         </main>
         <Footer />

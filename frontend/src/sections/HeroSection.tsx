@@ -49,7 +49,7 @@ export function HeroSection() {
   }, [prefersReduced]);
 
   function scrollToOverview() {
-    const el = document.getElementById('hero-overview');
+    const el = document.getElementById('about');
     if (el) {
       el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
     }
@@ -58,7 +58,10 @@ export function HeroSection() {
   return (
     <>
       {/* 1. Monumental Company Name Opening + Scroll Down Button */}
-      <section className="relative flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
+      <section
+        id="home"
+        className="relative flex min-h-[calc(100vh-5rem)] scroll-mt-20 flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8"
+      >
         <motion.div
           initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -160,8 +163,8 @@ export function HeroSection() {
 
       {/* 2. Below-the-Fold Executive Overview + Architecture Console */}
       <section
-        id="hero-overview"
-        className="relative scroll-mt-20 overflow-hidden pb-20 pt-10 sm:pb-24 sm:pt-14"
+        id="about"
+        className="relative scroll-mt-20 overflow-hidden pb-16 pt-10 sm:pb-20 sm:pt-14"
       >
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">

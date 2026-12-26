@@ -1,21 +1,24 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import type { MouseEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { BrandLogo } from './BrandLogo';
 
 const NAV_LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About Us' },
-  { to: '/services', label: 'Services' },
-  { to: '/support', label: 'Support & Care' },
-  { to: '/contact', label: 'Contact' },
-];
+  { to: '/', label: 'Home', sectionId: 'home' },
+  { to: '/about', label: 'About Us', sectionId: 'about' },
+  { to: '/services', label: 'Services', sectionId: 'services' },
+  { to: '/support', label: 'Support & Care', sectionId: 'support' },
+  { to: '/contact', label: 'Contact', sectionId: 'contact' },
+] as const;
 
 export function Navbar() {
   const location = useLocation();
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('home');
+  const isHome = location.pathname === '/';
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -33,16 +36,96 @@ export function Navbar() {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Scroll-spy for Home Page sections using 40% viewport line + bottom check
+  useEffect(() => {
+    if (!isHome) return;
+
+    let rafId = 0;
+
+    const updateActiveSection = () => {
+      rafId = 0;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const threshold = window.innerHeight * 0.4;
+      let current = 'home';
+
+      for (const item of NAV_LINKS) {
+        const el = document.getElementById(item.sectionId);
+        if (el && el.getBoundingClientRect().top <= threshold) {
+          current = item.sectionId;
+        }
+      }
+
+      setActiveSection(current);
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(updateActiveSection);
+    };
+
+    // Initial check + delayed recheck for lazy-loaded HomePage sections
+    updateActiveSection();
+    const initTimer = window.setTimeout(updateActiveSection, 150);
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.clearTimeout(initTimer);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
+  }, [isHome]);
+
+  const handleNavClick = useCallback(
+    (e: MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+      if (!isHome) return;
+      e.preventDefault();
+      setOpenForPath(null);
+      if (sectionId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    [isHome],
+  );
+
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'glass-nav shadow-lg shadow-black/30' : 'bg-transparent'
-      }`}
+      style={{
+        transition: 'background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease',
+        ...(scrolled
+          ? {
+            background: 'rgba(18, 12, 32, 0.85)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          }
+          : {
+            background: 'transparent',
+            borderBottom: '1px solid transparent',
+          }),
+      }}
+      className={`fixed left-0 top-0 z-[1000] w-full ${scrolled ? 'shadow-lg shadow-black/30' : ''
+        }`}
     >
       <nav
         aria-label="Primary Navigation"
@@ -57,24 +140,29 @@ export function Navbar() {
               key={item.to}
               to={item.to}
               end={item.to === '/'}
-              className={({ isActive }) =>
-                `relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-                  isActive ? 'text-white' : 'text-zinc-300 hover:text-white'
-                }`
-              }
+              onClick={(e) => handleNavClick(e, item.sectionId)}
+              className={({ isActive }) => {
+                const active = isHome ? activeSection === item.sectionId : isActive;
+                return `relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                  active ? 'text-white' : 'text-zinc-300 hover:text-white'
+                }`;
+              }}
             >
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavPill"
-                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 -z-10 rounded-full border border-white/20 bg-gradient-to-r from-[#2563EB] to-[#0E7490] shadow-md shadow-black/40"
-                    />
-                  )}
-                  {item.label}
-                </>
-              )}
+              {({ isActive }) => {
+                const active = isHome ? activeSection === item.sectionId : isActive;
+                return (
+                  <>
+                    {active && (
+                      <motion.span
+                        layoutId="activeNavPill"
+                        transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+                        className="absolute inset-0 -z-10 rounded-full border border-white/20 bg-gradient-to-r from-[#2563EB] to-[#0E7490] shadow-md shadow-black/40"
+                      />
+                    )}
+                    {item.label}
+                  </>
+                );
+              }}
             </NavLink>
           ))}
         </div>
@@ -120,13 +208,15 @@ export function Navbar() {
                   key={item.to}
                   to={item.to}
                   end={item.to === '/'}
-                  className={({ isActive }) =>
-                    `block rounded-xl px-4 py-2.5 text-sm font-medium transition ${
-                      isActive
+                  onClick={(e) => handleNavClick(e, item.sectionId)}
+                  className={({ isActive }) => {
+                    const active = isHome ? activeSection === item.sectionId : isActive;
+                    return `block rounded-xl px-4 py-2.5 text-sm font-medium transition ${
+                      active
                         ? 'bg-gradient-to-r from-[#2563EB]/25 to-[#0E7490]/25 text-white border border-[#3B82F6]/35'
                         : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                    }`
-                  }
+                    }`;
+                  }}
                 >
                   {item.label}
                 </NavLink>

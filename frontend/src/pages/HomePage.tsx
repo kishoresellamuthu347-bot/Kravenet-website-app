@@ -97,7 +97,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. Services Preview */}
-      <section data-bg-theme="home-services" className="py-20">
+      <section id="services" data-bg-theme="home-services" className="scroll-mt-20 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="What We Build"
@@ -127,7 +127,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. Why Choose KraveNet */}
-      <section data-bg-theme="home-process" className="py-20">
+      <section data-bg-theme="home-process" className="py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="Why Choose KraveNet"
@@ -161,7 +161,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. Development Process */}
-      <section className="py-20">
+      <section className="py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="How We Work"
@@ -191,7 +191,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. Post-Launch Care & Maintenance */}
-      <section data-bg-theme="home-portfolio" className="py-20">
+      <section id="support" data-bg-theme="home-portfolio" className="scroll-mt-20 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="Support & Maintenance"
@@ -270,7 +270,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. Our Startup Commitments */}
-      <section className="py-20">
+      <section className="py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="Our Promise"
@@ -311,7 +311,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. Contact CTA */}
-      <div data-bg-theme="home-cta">
+      <div id="contact" data-bg-theme="home-cta" className="scroll-mt-20">
         <CTABanner />
       </div>
     </PageTransition>
